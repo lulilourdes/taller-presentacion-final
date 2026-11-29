@@ -1,0 +1,142 @@
+
+/* ==========================================
+   ESTILOS GLOBALES - BIBLIOTECA
+   VIOLETA + CONTORNOS LUMINOSOS
+   ========================================== */
+
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+/* COLORES GENERALES */
+:root {
+  --violeta-principal: #7545a0;
+  --morado-oscuro: #3c195b;
+  --lavanda: #a987c8;
+  --brillo-blanco: rgba(255, 255, 255, 0.85);
+}
+
+/* IMPORTANTE:
+   No aplicamos background a todos los elementos.
+   Cada componente conserva sus colores originales.
+*/
+
+/* ==========================================
+   ANIMACIÓN DEL BRILLO
+   ========================================== */
+
+@keyframes brilloBlanco {
+  0%, 100% {
+    box-shadow:
+      0 0 3px rgba(255,255,255,0.28),
+      0 0 8px rgba(208,180,255,0.22);
+  }
+
+  50% {
+    box-shadow:
+      0 0 9px rgba(255,255,255,0.75),
+      0 0 17px rgba(218,189,255,0.55),
+      0 0 24px rgba(172,119,231,0.30);
+  }
+}
+
+/* ==========================================
+   BORDES BLANCOS ANIMADOS
+   ========================================== */
+
+.card,
+.btn,
+.form-control,
+.form-select,
+.list-group-item,
+.modal-content,
+.page-link {
+  border: 1px solid rgba(255,255,255,0.55) !important;
+  animation: brilloBlanco 2.5s ease-in-out infinite;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* BRILLO MÁS FUERTE AL PASAR EL MOUSE */
+
+.card:hover,
+.btn:hover,
+.list-group-item:hover,
+.page-link:hover,
+.form-control:focus,
+.form-select:focus {
+  box-shadow:
+    0 0 9px rgba(255,255,255,0.85),
+    0 0 18px rgba(224,199,255,0.70),
+    0 0 28px rgba(184,143,245,0.45) !important;
+}
+
+/* BOTONES */
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* ==========================================
+   TABLAS
+   ========================================== */
+
+.table-responsive {
+  border: 1px solid rgba(255,255,255,0.65);
+  border-radius: 12px;
+  animation: brilloBlanco 3s ease-in-out infinite;
+}
+
+/* Evitar que Bootstrap cambie los fondos definidos
+   por los componentes */
+.table {
+  border-color: rgba(255,255,255,0.15);
+}
+
+/* ==========================================
+   TEXTO SEGÚN FONDO
+   ========================================== */
+
+/* Encabezados oscuros */
+.card-header,
+.modal-header {
+  color: #ffffff;
+}
+
+.card-header h1,
+.card-header h2,
+.card-header h3,
+.card-header h4,
+.card-header h5,
+.modal-header .modal-title {
+  color: #ffffff !important;
+}
+
+/* Formularios oscuros: respetar el color declarado
+   en el CSS de cada componente */
+.form-control::placeholder {
+  opacity: 0.8;
+}
+
+/* ==========================================
+   PAGINACIÓN
+   ========================================== */
+
+.page-item.active .page-link {
+  font-weight: 700;
+}
+
+/* ==========================================
+   ACCESIBILIDAD
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .btn,
+  .form-control,
+  .form-select,
+  .list-group-item,
+  .modal-content,
+  .page-link,
+  .table-responsive {
+    animation: none !important;
+  }
+}

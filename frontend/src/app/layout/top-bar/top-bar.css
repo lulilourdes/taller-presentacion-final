@@ -1,0 +1,461 @@
+/* Morado / Violeta elegante para la barra superior */
+.bg-violeta {
+  background-color: #4c1d95 !important; /* Púrpura elegante */
+  background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%) !important;
+  min-height: 56px;
+}
+
+.text-violeta {
+  color: #5b21b6 !important;
+}
+
+.btn-violeta {
+  background-color: #5b21b6;
+  color: #ffffff;
+  border: none;
+}
+
+.btn-violeta:hover {
+  background-color: #4c1d95;
+  color: #ffffff;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* ==========================================
+   TOP BAR - SISTEMA BIBLIOTECARIO
+   MORADO + VIOLETA + LAVANDA
+   ========================================== */
+
+:host {
+  display: block;
+  width: 100%;
+  color: #ffffff;
+}
+
+/* COLORES */
+:host {
+  --morado: #4c226e;
+  --violeta: #79539a;
+  --lavanda: #a47bc2;
+  --blanco: #ffffff;
+  --borde: #dec8ef;
+}
+
+/* ==========================================
+   BARRA SUPERIOR
+   ========================================== */
+
+/* Sobrescribe el degradado inline del HTML */
+.navbar {
+  position: relative;
+  min-height: 64px !important;
+
+  background: linear-gradient(
+    110deg,
+    #351650 0%,
+    #63358b 45%,
+    #9363b7 100%
+  ) !important;
+
+  color: #ffffff !important;
+
+  border-bottom: 1px solid rgba(255,255,255,0.45);
+
+  box-shadow:
+    0 4px 18px rgba(43,17,71,0.25) !important;
+}
+
+.navbar .container-fluid {
+  min-height: 46px;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+/* ==========================================
+   LOGOTIPO Y NOMBRE
+   ========================================== */
+
+.navbar img {
+  object-fit: cover;
+  border: 2px solid #f1dfff !important;
+  box-shadow:
+    0 0 9px rgba(255,255,255,0.30);
+}
+
+.navbar .fw-bold.fs-5 {
+  color: #ffffff !important;
+  letter-spacing: 0.3px;
+  font-weight: 800 !important;
+}
+
+/* ==========================================
+   BOTÓN HAMBURGUESA
+   ========================================== */
+
+.navbar .btn-link {
+  color: #ffffff !important;
+  text-decoration: none;
+
+  transition:
+    color .2s ease,
+    transform .2s ease;
+}
+
+.navbar .btn-link:hover {
+  color: #e7cfff !important;
+  transform: scale(1.1);
+}
+
+.navbar .btn-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 5px;
+  border-radius: 5px;
+}
+
+/* ==========================================
+   FECHA
+   ========================================== */
+
+.navbar .text-white-50 {
+  color: #f0ddff !important;
+}
+
+.navbar .bi-calendar3 {
+  color: #ffffff !important;
+}
+
+.navbar .text-capitalize {
+  font-size: 0.84rem;
+  font-weight: 500 !important;
+}
+
+/* ==========================================
+   SELECTOR DE ROL
+   ========================================== */
+
+.navbar .bg-white.bg-opacity-10 {
+  background: rgba(255,255,255,0.13) !important;
+  border: 1px solid rgba(255,255,255,0.40) !important;
+  border-radius: 11px !important;
+  padding: 7px 11px !important;
+}
+
+.navbar .form-select {
+  background-color: transparent !important;
+  color: #ffffff !important;
+  border: none !important;
+  min-height: auto;
+  cursor: pointer;
+  font-size: 0.87rem;
+
+  /* Flecha clara sobre fondo morado */
+  --bs-form-select-bg-img:
+    url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+.navbar .form-select:focus {
+  background-color: transparent !important;
+  color: white !important;
+  box-shadow: none !important;
+  outline: 1px solid rgba(255,255,255,.6);
+}
+
+.navbar .form-select option {
+  background: #684486 !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================
+   FOTO DE USUARIO
+   ========================================== */
+
+.navbar button[title="Ver usuario"] {
+  cursor: pointer;
+  transition: transform .2s ease;
+}
+
+.navbar button[title="Ver usuario"]:hover {
+  transform: scale(1.08);
+}
+
+.navbar button[title="Ver usuario"] img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid white !important;
+  object-fit: cover;
+}
+
+.navbar button[title="Ver usuario"]:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
+/* ==========================================
+   FONDO DE LOS MODALES
+   ========================================== */
+
+.modal.fade.show.d-block {
+  background: rgba(38,15,60,0.60) !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+/* ==========================================
+   VENTANAS MODALES
+   ========================================== */
+
+.modal-content {
+  background: #795a99 !important;
+  color: #ffffff !important;
+  border: 1px solid #d4b9e8 !important;
+  border-radius: 17px !important;
+  overflow: hidden;
+
+  box-shadow:
+    0 10px 32px rgba(38,13,62,0.32) !important;
+}
+
+/* CABECERAS DEL MODAL */
+.modal-header,
+.modal-header.bg-light {
+  background: linear-gradient(
+    110deg,
+    #351650,
+    #66358f,
+    #a174c3
+  ) !important;
+
+  color: #ffffff !important;
+  border-bottom: 1px solid #c9a6e2 !important;
+}
+
+/* TÍTULOS */
+.modal-title,
+.modal-title.fw-bold {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+
+/* BOTÓN CERRAR */
+.modal-header .btn-close {
+  filter: brightness(0) invert(1);
+  opacity: .95;
+}
+
+.modal-header .btn-close:hover {
+  opacity: 1;
+}
+
+/* CUERPO MODAL */
+.modal-body {
+  background: linear-gradient(
+    135deg,
+    #70518f,
+    #8766a5
+  ) !important;
+
+  color: #ffffff !important;
+}
+
+/* NOMBRE DE USUARIO */
+.modal-body h4.text-dark,
+.modal-body h6.text-dark {
+  color: #ffffff !important;
+}
+
+/* FOTO GRANDE */
+.modal-body img.rounded-circle {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+
+  border: 3px solid #ffffff !important;
+
+  box-shadow:
+    0 0 10px rgba(255,255,255,0.25),
+    0 0 22px rgba(211,178,244,0.30) !important;
+}
+
+/* TEXTOS */
+.modal-body .text-muted,
+.modal-body p,
+.modal-body label,
+.modal-body strong {
+  color: #ffffff !important;
+}
+
+/* ==========================================
+   FORMULARIO LOGIN
+   ========================================== */
+
+.modal-body .form-label {
+  color: white !important;
+  font-weight: 700;
+}
+
+.modal-body .form-control {
+  background: #9372b1 !important;
+  color: white !important;
+  border: 1px solid #e1c9f3 !important;
+  border-radius: 9px;
+  min-height: 43px;
+}
+
+.modal-body .form-control::placeholder {
+  color: #f1e5fa !important;
+  opacity: 1;
+}
+
+.modal-body .form-control:focus {
+  background: #835fa5 !important;
+  color: white !important;
+  border-color: white !important;
+  box-shadow:
+    0 0 0 3px rgba(255,255,255,.18) !important;
+}
+
+/* ICONOS DE USUARIO Y CONTRASEÑA */
+.input-group-text,
+.input-group-text.bg-light {
+  background: #684486 !important;
+  border: 1px solid #e1c9f3 !important;
+  color: white !important;
+}
+
+.input-group-text i {
+  color: white !important;
+}
+
+/* ==========================================
+   PIE DE MODALES
+   ========================================== */
+
+.modal-footer,
+.modal-footer.bg-light {
+  background: linear-gradient(
+    90deg,
+    #654383,
+    #805e9e
+  ) !important;
+
+  color: white !important;
+  border-top: 1px solid #c9a6e2 !important;
+}
+
+/* ==========================================
+   BOTONES
+   ========================================== */
+
+.modal .btn-secondary,
+.modal .btn-light {
+  background: #9471af !important;
+  border: 1px solid #dec8ef !important;
+  color: white !important;
+}
+
+.modal .btn-secondary:hover,
+.modal .btn-light:hover {
+  background: #755193 !important;
+  color: white !important;
+}
+
+/* INGRESAR / CONECTARSE */
+.modal button[type="submit"],
+.modal .btn.text-white:not(.btn-outline-danger) {
+  background: linear-gradient(
+    110deg,
+    #4c226e,
+    #8954b0
+  ) !important;
+
+  color: white !important;
+  border: 1px solid #e1c9f3 !important;
+  font-weight: 700;
+}
+
+.modal button[type="submit"]:hover,
+.modal .btn.text-white:not(.btn-outline-danger):hover {
+  background: #4e2673 !important;
+}
+
+/* DESCONECTAR */
+.modal .btn-outline-danger {
+  background: #925077 !important;
+  color: white !important;
+  border: 1px solid #e7bbd5 !important;
+  font-weight: 700;
+}
+
+.modal .btn-outline-danger:hover {
+  background: #a63766 !important;
+  color: white !important;
+}
+
+/* MENSAJES DE ERROR */
+.modal .alert-danger {
+  background: #874665 !important;
+  color: white !important;
+  border: 1px solid #e8b5cf !important;
+}
+
+/* MODAL DE CIERRE EXITOSO */
+.modal .bi-check-circle-fill {
+  color: #e9d3fa !important;
+}
+
+.modal-body .spinner-border {
+  color: white !important;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 768px) {
+  .navbar {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .navbar .container-fluid {
+    gap: 10px;
+  }
+
+  .navbar .fw-bold.fs-5 {
+    font-size: 1rem !important;
+  }
+
+  .navbar .form-select {
+    max-width: 95px;
+    font-size: .8rem;
+  }
+
+  .modal-dialog {
+    margin: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .navbar {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  .navbar .container-fluid > .d-flex {
+    gap: 8px !important;
+  }
+}
+
+/* ==========================================
+   ACCESIBILIDAD
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar .btn-link,
+  .navbar button[title="Ver usuario"] {
+    transition: none !important;
+  }
+}

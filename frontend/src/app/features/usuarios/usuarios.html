@@ -1,0 +1,245 @@
+<div class="container-fluid mt-3">
+  <div class="card shadow-sm mb-3">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h5 class="mb-0"><span class="me-2"></span> Asignar Roles a un Usuario</h5>
+    </div>
+    <div class="card-body">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-8">
+          <label class="form-label">🔍 Búsqueda (Presione Enter)</label>
+          <input
+            class="form-control"
+            placeholder="Buscar por nombre, apellidos o login..."
+            [(ngModel)]="filtroNombre"
+            (keyup.enter)="buscar()"
+          />
+        </div>
+        <div class="col-md-4">
+          <div class="alert alert-light border mb-0 py-2 small">
+            Los datos personales y de acceso se gestionan en <strong> Usuarios</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  @if (cargando) {
+    <div class="text-center my-5">
+      <div class="spinner-border text-primary"></div>
+      <p class="mt-2 text-muted">Cargando usuarios...</p>
+    </div>
+  } @else {
+    <div class="card shadow-sm">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+              <tr>
+                <th>Login</th>
+                <th>Nombre completo</th>
+                <th class="text-center">Estado</th>
+                <th>Roles actuales</th>
+                <th class="text-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (usuario of usuarios; track usuario.login) {
+                <tr>
+                  <td class="fw-semibold">{{ usuario.login }}</td>
+                  <td>{{ usuario.nombre }}</td>
+                  <td class="text-center">
+                    <span class="badge" [ngClass]="usuario.estado === 1 ? 'bg-success' : 'bg-danger'">
+                      {{ usuario.estado === 1 ? 'Activo' : 'Baja' }}
+                    </span>
+                  </td>
+                  <td>
+                    @for (rol of usuario.roles; track rol.codr) {
+                      <span class="badge bg-secondary me-1">{{ rol.nombre }}</span>
+                    }
+                    @if (usuario.roles.length === 0) {
+                      <span class="text-muted small">Sin roles</span>
+                    }
+                  </td>
+                  <td class="text-center">
+                    <button class="btn btn-sm btn-outline-primary" (click)="abrirRoles(usuario)">
+                      🛡️ Asignar roles
+                    </button>
+                  </td>
+                </tr>
+              }
+              @if (usuarios.length === 0) {
+                <tr>
+                  <td colspan="5" class="text-center py-4 text-muted">
+                    No se encontraron usuarios con ese filtro.
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card-footer d-flex justify-content-between align-items-center">
+        <small class="text-muted">
+          Página {{ pagina + 1 }} de {{ totalPages }} · {{ totalElements }} usuarios
+        </small>
+        <ul class="pagination pagination-sm mb-0">
+          <li class="page-item" [class.disabled]="pagina === 0">
+            <button class="page-link" [disabled]="pagina === 0" (click)="cambiarPagina(pagina - 1)">
+              Anterior
+            </button>
+          </li>
+          @for (indice of paginas; track indice) {
+            <li class="page-item" [class.active]="indice === pagina">
+              <button class="page-link" (click)="cambiarPagina(indice)">{{ indice + 1 }}</button>
+            </li>
+          }
+          <li class="page-item" [class.disabled]="pagina >= totalPages - 1">
+            <button
+              class="page-link"
+              [disabled]="pagina >= totalPages - 1"
+              (click)="cambiarPagina(pagina + 1)"
+            >
+              Siguiente
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  }
+</div>
+
+<!-- B-19: ASIGNAR ROLES -->
+@if (modalRoles && usuarioSeleccionado) {
+  <div class="modal d-block bg-dark bg-opacity-50 fade show" tabindex="-1" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content shadow-lg">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title">
+            🛡️ Roles del usuario:
+            <span class="fw-bold">{{ usuarioSeleccionado.login }} · {{ usuarioSeleccionado.nombre }}</span>
+          </h5>
+          <button class="btn-close btn-close-white" type="button" (click)="cerrarRoles()"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted small">
+            Marque o desmarque un rol para asignarlo o quitarlo. La asignación se guarda
+            automáticamente en ROLUSU.
+          </p>
+          <div class="row g-3">
+            <div class="col-lg-6">
+              <div class="card h-100 border-success">
+                <div class="card-header bg-success text-white d-flex justify-content-between">
+                  <span>✅ Roles asignados</span>
+                  <span class="badge bg-light text-dark">{{ totalRolSi }}</span>
+                </div>
+                <div class="card-body">
+                  <input
+                    class="form-control form-control-sm mb-2"
+                    placeholder="Filtrar rol (Enter)"
+                    [(ngModel)]="filtroRolSi"
+                    (keyup.enter)="buscarRolesAsignados()"
+                  />
+                  @if (cargandoRoles) {
+                    <div class="text-center py-3"><div class="spinner-border spinner-border-sm text-success"></div></div>
+                  } @else {
+                    <div class="list-group list-group-flush lista-asignacion">
+                      @for (rol of rolesAsignados; track rol.codr) {
+                        <label class="list-group-item d-flex align-items-center gap-2">
+                          <input
+                            class="form-check-input mt-0"
+                            type="checkbox"
+                            checked
+                            [disabled]="procesandoRol"
+                            (change)="toggleRol(rol, false)"
+                          />
+                          <span class="flex-grow-1">{{ rol.nombre }}</span>
+                          <span class="badge" [ngClass]="rol.estado === 1 ? 'bg-success' : 'bg-danger'">
+                            {{ rol.estado === 1 ? 'Activo' : 'Baja' }}
+                          </span>
+                        </label>
+                      }
+                      @if (rolesAsignados.length === 0) {
+                        <div class="text-center text-muted small py-3">Sin roles asignados.</div>
+                      }
+                    </div>
+                  }
+                </div>
+                <div class="card-footer d-flex justify-content-between align-items-center">
+                  <small class="text-muted">Página {{ paginaRolSi + 1 }} de {{ totalPagesRolSi }}</small>
+                  <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item" [class.disabled]="paginaRolSi === 0">
+                      <button class="page-link" (click)="paginaSi(paginaRolSi - 1)">‹</button>
+                    </li>
+                    @for (indice of paginasSi; track indice) {
+                      <li class="page-item" [class.active]="indice === paginaRolSi">
+                        <button class="page-link" (click)="paginaSi(indice)">{{ indice + 1 }}</button>
+                      </li>
+                    }
+                    <li class="page-item" [class.disabled]="paginaRolSi >= totalPagesRolSi - 1">
+                      <button class="page-link" (click)="paginaSi(paginaRolSi + 1)">›</button>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="card h-100 border-secondary">
+                <div class="card-header bg-secondary text-white d-flex justify-content-between">
+                  <span>➕ Roles no asignados</span>
+                  <span class="badge bg-light text-dark">{{ totalRolNo }}</span>
+                </div>
+                <div class="card-body">
+                  <input
+                    class="form-control form-control-sm mb-2"
+                    placeholder="Filtrar rol (Enter)"
+                    [(ngModel)]="filtroRolNo"
+                    (keyup.enter)="buscarRolesNoAsignados()"
+                  />
+                  <div class="list-group list-group-flush lista-asignacion">
+                    @for (rol of rolesNoAsignados; track rol.codr) {
+                      <label class="list-group-item d-flex align-items-center gap-2">
+                        <input
+                          class="form-check-input mt-0"
+                          type="checkbox"
+                          [disabled]="procesandoRol || rol.estado === 0"
+                          (change)="toggleRol(rol, true)"
+                        />
+                        <span class="flex-grow-1">{{ rol.nombre }}</span>
+                        <span class="badge" [ngClass]="rol.estado === 1 ? 'bg-success' : 'bg-danger'">
+                          {{ rol.estado === 1 ? 'Activo' : 'Baja' }}
+                        </span>
+                      </label>
+                    }
+                    @if (rolesNoAsignados.length === 0) {
+                      <div class="text-center text-muted small py-3">Todos los roles están asignados.</div>
+                    }
+                  </div>
+                </div>
+                <div class="card-footer d-flex justify-content-between align-items-center">
+                  <small class="text-muted">Página {{ paginaRolNo + 1 }} de {{ totalPagesRolNo }}</small>
+                  <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item" [class.disabled]="paginaRolNo === 0">
+                      <button class="page-link" (click)="paginaNo(paginaRolNo - 1)">‹</button>
+                    </li>
+                    @for (indice of paginasNo; track indice) {
+                      <li class="page-item" [class.active]="indice === paginaRolNo">
+                        <button class="page-link" (click)="paginaNo(indice)">{{ indice + 1 }}</button>
+                      </li>
+                    }
+                    <li class="page-item" [class.disabled]="paginaRolNo >= totalPagesRolNo - 1">
+                      <button class="page-link" (click)="paginaNo(paginaRolNo + 1)">›</button>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" (click)="cerrarRoles()">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

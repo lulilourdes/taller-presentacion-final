@@ -1,0 +1,356 @@
+<div class="container-fluid mt-3">
+  <div class="card shadow-sm mb-3">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h5 class="mb-0"><span class="me-2"></span> Gestión de Ejemplares</h5>
+      <div class="d-flex gap-2">
+
+        <button class="btn btn-success btn-sm" (click)="abrirSelectorTextos()">
+          <span class="me-1">🔍</span> Seleccionar Texto
+        </button>
+        @if (textoSeleccionado) {
+          <button class="btn btn-primary btn-sm" (click)="abrirNuevoEjemplar()">
+            <span class="me-1"></span> Nuevo Ejemplar
+          </button>
+        }
+      </div>
+    </div>
+    <div class="card-body">
+      @if (!textoSeleccionado) {
+        <div class="text-center py-4 text-muted">
+          <div class="display-6 mb-2">🗂️</div>
+          <p class="mb-3">Seleccione un texto para administrar sus ejemplares.</p>
+          <button class="btn btn-primary" (click)="abrirSelectorTextos()">
+            🔍 Seleccionar Texto
+          </button>
+        </div>
+      } @else {
+        <div class="row g-3 align-items-center">
+          <div class="col-12">
+            <h5 class="mb-1 fw-bold">{{ textoSeleccionado.titulo }}</h5>
+            <div class="text-muted small">
+              Código: {{ textoSeleccionado.codt }} · Área: {{ textoSeleccionado.area.nombre || '—' }}
+              · Editorial: {{ textoSeleccionado.editorial.nombre || '—' }}
+              · Tipo: {{ textoSeleccionado.tipo?.nombre || '—' }}
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  @if (textoSeleccionado) {
+    <div class="card shadow-sm">
+      <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
+        <span>📋 Ejemplares del texto</span>
+        <span class="badge bg-light text-dark">{{ ejemplares.length }}</span>
+      </div>
+      <div class="card-body">
+        <div class="row g-3 align-items-end mb-3">
+          <div class="col-md-4">
+            <label class="form-label">Filtrar por estado</label>
+            <select class="form-select" [(ngModel)]="filtroEstado" (change)="aplicarFiltroEstado()">
+              <option [ngValue]="null">Todos</option>
+              <option [ngValue]="1">Activos</option>
+              <option [ngValue]="0">Bajas</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <button class="btn btn-outline-primary w-100" (click)="cargarEjemplares()">
+              🔄 Actualizar
+            </button>
+          </div>
+        </div>
+
+        @if (cargandoEjemplares) {
+          <div class="text-center py-4"><div class="spinner-border text-primary"></div></div>
+        } @else {
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-dark">
+                <tr>
+                  <th>Inventario</th>
+                  <th class="text-center">Disponibilidad</th>
+                  <th class="text-center">Estado</th>
+                  <th>Responsable</th>
+                  <th>Anulado por</th>
+                  <th class="text-center">Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (ejemplar of ejemplaresPagina; track ejemplar.codinv) {
+                  <tr>
+                    <td class="fw-semibold">{{ ejemplar.codinv }}</td>
+                    <td class="text-center">
+                      <span
+                        class="badge"
+                        [ngClass]="ejemplar.disponible === 1 ? 'bg-success' : 'bg-warning text-dark'"
+                      >
+                        {{ ejemplar.disponible === 1 ? 'Libre' : 'Ocupado' }}
+                      </span>
+                    </td>
+                    <td class="text-center">
+                      <span class="badge" [ngClass]="ejemplar.estado === 1 ? 'bg-success' : 'bg-danger'">
+                        {{ ejemplar.estado === 1 ? 'Activo' : 'Baja' }}
+                      </span>
+                    </td>
+                    <td class="small">{{ nombrePersona(ejemplar.perResp) }}</td>
+                    <td class="small">
+                      {{ ejemplar.perAnula ? nombrePersona(ejemplar.perAnula) : '—' }}
+                    </td>
+                    <td class="text-center">
+                      <div class="btn-group btn-group-sm">
+                        <button
+                          class="btn btn-outline-warning"
+                          title="Modificar número de inventario"
+                          [disabled]="ejemplar.disponible === 0"
+                          (click)="abrirRenombrar(ejemplar)"
+                        >
+                          ✏️
+                        </button>
+                        @if (ejemplar.estado === 1) {
+                          <button
+                            class="btn btn-outline-danger"
+                            title="Dar de baja"
+                            [disabled]="ejemplar.disponible === 0"
+                            (click)="pedirBaja(ejemplar)"
+                          >
+                            🗑️
+                          </button>
+                        } @else {
+                          <button
+                            class="btn btn-outline-success"
+                            title="Habilitar"
+                            (click)="pedirHabilitar(ejemplar)"
+                          >
+                            🔄
+                          </button>
+                        }
+                      </div>
+                    </td>
+                  </tr>
+                }
+                @if (ejemplaresPagina.length === 0) {
+                  <tr>
+                    <td colspan="6" class="text-center py-4 text-muted">
+                      Este texto no tiene ejemplares con el filtro seleccionado.
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <small class="text-muted">Página {{ paginaEjemplares + 1 }} de {{ totalPaginas }}</small>
+            <ul class="pagination pagination-sm mb-0">
+              <li class="page-item" [class.disabled]="paginaEjemplares === 0">
+                <button class="page-link" (click)="cambiarPagina(paginaEjemplares - 1)">Anterior</button>
+              </li>
+              @for (indice of paginas; track indice) {
+                <li class="page-item" [class.active]="indice === paginaEjemplares">
+                  <button class="page-link" (click)="cambiarPagina(indice)">{{ indice + 1 }}</button>
+                </li>
+              }
+              <li class="page-item" [class.disabled]="paginaEjemplares >= totalPaginas - 1">
+                <button class="page-link" (click)="cambiarPagina(paginaEjemplares + 1)">Siguiente</button>
+              </li>
+            </ul>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>
+
+
+@if (modalTextos) {
+  <div class="modal d-block bg-dark bg-opacity-50 fade show" tabindex="-1" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content shadow-lg">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title">🔍 Seleccionar Texto</h5>
+          <button class="btn-close btn-close-white" type="button" (click)="cerrarSelectorTextos()"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3 align-items-end mb-3">
+            <div class="col-md-9">
+              <label class="form-label">Buscar por título, autor o ISBN</label>
+              <input
+                class="form-control"
+                placeholder="Escriba y presione Enter..."
+                [(ngModel)]="filtroTexto"
+                (keyup.enter)="buscarTextos()"
+              />
+            </div>
+            <div class="col-md-3">
+              <button class="btn btn-outline-primary w-100" (click)="buscarTextos()">🔍 Buscar</button>
+            </div>
+          </div>
+
+          @if (cargandoTextos) {
+            <div class="text-center py-4"><div class="spinner-border text-primary"></div></div>
+          } @else {
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                  <tr>
+                    <th>Código</th>
+                    <th>Título</th>
+                    <th>Área</th>
+                    <th>Editorial</th>
+                    <th>Tipo</th>
+                    <th class="text-center">Acción</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (texto of textos; track texto.codt) {
+                    <tr>
+                      <td>{{ texto.codt }}</td>
+                      <td class="fw-semibold">{{ texto.titulo }}</td>
+                      <td class="small">{{ texto.area.nombre || '—' }}</td>
+                      <td class="small">{{ texto.editorial.nombre || '—' }}</td>
+                      <td class="small">{{ texto.tipo?.nombre || '—' }}</td>
+                      <td class="text-center">
+                        <button class="btn btn-sm btn-success" (click)="seleccionarTexto(texto)">
+                          Seleccionar
+                        </button>
+                      </td>
+                    </tr>
+                  }
+                  @if (textos.length === 0) {
+                    <tr>
+                      <td colspan="6" class="text-center py-4 text-muted">
+                        No se encontraron textos activos.
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <small class="text-muted">
+                Página {{ paginaTextos + 1 }} de {{ totalPagesTextos }} · {{ totalTextos }} textos
+              </small>
+              <ul class="pagination pagination-sm mb-0">
+                <li class="page-item" [class.disabled]="paginaTextos === 0">
+                  <button class="page-link" (click)="cambiarPaginaTextos(paginaTextos - 1)">Anterior</button>
+                </li>
+                @for (indice of paginasTextos; track indice) {
+                  <li class="page-item" [class.active]="indice === paginaTextos">
+                    <button class="page-link" (click)="cambiarPaginaTextos(indice)">{{ indice + 1 }}</button>
+                  </li>
+                }
+                <li class="page-item" [class.disabled]="paginaTextos >= totalPagesTextos - 1">
+                  <button class="page-link" (click)="cambiarPaginaTextos(paginaTextos + 1)">Siguiente</button>
+                </li>
+              </ul>
+            </div>
+          }
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" (click)="cerrarSelectorTextos()">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- MODAL NUEVO / RENOMBRAR EJEMPLAR -->
+@if (modalEjemplarFormulario) {
+  <div class="modal d-block bg-dark bg-opacity-50 fade show" tabindex="-1" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content shadow-lg">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title">
+            {{ accionEjemplar === 'crear' ? ' Nuevo Ejemplar' : ' Modificar Inventario' }}
+          </h5>
+          <button class="btn-close btn-close-white" type="button" (click)="cerrarFormularioEjemplar()"></button>
+        </div>
+        <div class="modal-body">
+          @if (accionEjemplar === 'crear') {
+            <div class="mb-3">
+              <label class="form-label">Número de inventario</label>
+              <input class="form-control" type="number" min="1" [(ngModel)]="ejemplarForm.codinv" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Persona responsable</label>
+              <select class="form-select" [(ngModel)]="ejemplarForm.perResp">
+                <option [ngValue]="null">Seleccione...</option>
+                @for (persona of personas; track persona.codper) {
+                  <option [ngValue]="persona.codper">
+                    {{ persona.nombre }} {{ persona.ap || '' }} {{ persona.am || '' }}
+                  </option>
+                }
+              </select>
+            </div>
+          } @else {
+            <div class="mb-3">
+              <label class="form-label">Nuevo número de inventario</label>
+              <input class="form-control" type="number" min="1" [(ngModel)]="nuevoCodinv" />
+            </div>
+          }
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" (click)="cerrarFormularioEjemplar()" [disabled]="procesando">
+            Cancelar
+          </button>
+          <button class="btn btn-primary" (click)="guardarEjemplar()" [disabled]="procesando">
+            {{ procesando ? 'Guardando...' : '💾 Guardar' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- CONFIRMAR BAJA / HABILITAR -->
+@if (modalConfirmacion && ejemplarEditando) {
+  <div class="modal d-block bg-dark bg-opacity-50 fade show" tabindex="-1" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content shadow-lg">
+        <div
+          class="modal-header"
+          [ngClass]="accionEjemplar === 'baja' ? 'bg-danger text-white' : 'bg-success text-white'"
+        >
+          <h5 class="modal-title">
+            {{ accionEjemplar === 'baja' ? 'Confirmar baja de ejemplar' : 'Confirmar habilitación' }}
+          </h5>
+          <button class="btn-close btn-close-white" type="button" (click)="cerrarConfirmacion()"></button>
+        </div>
+        <div class="modal-body">
+          @if (accionEjemplar === 'baja') {
+            <p>
+              ¿Dar de baja el ejemplar con inventario
+              <strong>{{ ejemplarEditando.codinv }}</strong>?
+            </p>
+            <label class="form-label">Persona que anula</label>
+            <select class="form-select" [(ngModel)]="perAnula">
+              <option [ngValue]="null">Seleccione...</option>
+              @for (persona of personas; track persona.codper) {
+                <option [ngValue]="persona.codper">
+                  {{ persona.nombre }} {{ persona.ap || '' }} {{ persona.am || '' }}
+                </option>
+              }
+            </select>
+          } @else {
+            <p class="mb-0">
+              ¿Habilitar el ejemplar con inventario <strong>{{ ejemplarEditando.codinv }}</strong>?
+            </p>
+          }
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" (click)="cerrarConfirmacion()" [disabled]="procesando">
+            Cancelar
+          </button>
+          <button
+            class="btn"
+            [ngClass]="accionEjemplar === 'baja' ? 'btn-danger' : 'btn-success'"
+            (click)="ejecutarConfirmacion()"
+            [disabled]="procesando"
+          >
+            {{ procesando ? 'Procesando...' : 'Confirmar' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

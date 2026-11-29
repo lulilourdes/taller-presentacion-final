@@ -1,0 +1,54 @@
+.autores-lista {
+  max-height: 160px;
+  overflow-y: auto;
+  background: #fbfbfd;
+}
+
+.table td,
+.table th {
+  vertical-align: middle;
+}
+
+.modal {
+  overflow-y: auto;
+}
+
+
+/* B-10: el formulario es el contenedor flex que faltaba entre
+   .modal-content y .modal-body; así el pie nunca queda oculto. */
+.modal-texto-formulario .modal-dialog {
+  max-height: calc(100dvh - 2rem);
+}
+
+.modal-texto-formulario .modal-content {
+  max-height: calc(100dvh - 2rem);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.modal-texto-formulario .formulario-texto-scroll {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.modal-texto-formulario .formulario-texto-scroll > .modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.modal-texto-formulario .formulario-texto-scroll > .modal-footer {
+  flex: 0 0 auto;
+  background: #fff;
+}
+
+@media (max-width: 575.98px) {
+  .modal-texto-formulario .modal-dialog,
+  .modal-texto-formulario .modal-content {
+    max-height: calc(100dvh - 1rem);
+  }
+}

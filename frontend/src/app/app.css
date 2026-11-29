@@ -1,0 +1,163 @@
+
+/* ==========================================
+   BIBLIOTECA - TEMA MORADO GLOBAL
+   ========================================== */
+
+:root {
+  --morado-oscuro: #3b0764;
+  --morado-principal: #6d28d9;
+  --violeta: #7c3aed;
+  --lila: #a78bfa;
+  --lila-claro: #ede9fe;
+  --fondo-lila: #faf7ff;
+  --texto-morado: #4c1d95;
+
+  --bs-primary: #6d28d9;
+  --bs-primary-rgb: 109, 40, 217;
+  --bs-link-color: #6d28d9;
+  --bs-link-hover-color: #4c1d95;
+}
+
+body {
+  background-color: var(--fondo-lila) !important;
+  color: #33214d;
+}
+
+/* BARRA SUPERIOR */
+.navbar {
+  background: linear-gradient(
+    135deg,
+    #4c1d95,
+    #6d28d9,
+    #7c3aed
+  ) !important;
+}
+
+/* MENÚ LATERAL */
+.sidebar,
+.sidebar-wrapper,
+#sidebar {
+  background-color: #25143d !important;
+}
+
+.sidebar .nav-link,
+.sidebar a,
+#sidebar a {
+  color: #e9ddff;
+}
+
+.sidebar .nav-link:hover,
+.sidebar a:hover,
+#sidebar a:hover {
+  background-color: #5b21b6 !important;
+  color: white !important;
+}
+
+/* BOTONES */
+.btn-primary,
+.btn-success,
+.btn-info {
+  background-color: #6d28d9 !important;
+  border-color: #6d28d9 !important;
+  color: white !important;
+}
+
+.btn-primary:hover,
+.btn-success:hover,
+.btn-info:hover {
+  background-color: #4c1d95 !important;
+  border-color: #4c1d95 !important;
+}
+
+.btn-outline-primary {
+  color: #6d28d9 !important;
+  border-color: #6d28d9 !important;
+}
+
+.btn-outline-primary:hover {
+  background-color: #6d28d9 !important;
+  color: white !important;
+}
+
+/* TARJETAS */
+.card {
+  border-color: #e9ddff;
+  border-radius: 12px;
+}
+
+.card-header {
+  background-color: #f3edff;
+  color: #4c1d95;
+}
+
+/* TABLAS */
+.table thead th {
+  background-color: #ede9fe !important;
+  color: #4c1d95 !important;
+  border-color: #ddd0fa;
+}
+
+.table-hover tbody tr:hover > * {
+  background-color: #f3edff !important;
+}
+
+/* FORMULARIOS */
+.form-control:focus,
+.form-select:focus {
+  border-color: #a78bfa !important;
+  box-shadow: 0 0 0 0.2rem rgba(124, 58, 237, 0.15) !important;
+}
+
+/* ETIQUETAS */
+.badge.bg-primary,
+.badge.bg-info,
+.badge.bg-success {
+  background-color: #7c3aed !important;
+  color: white !important;
+}
+
+/* MODALES */
+.modal-header {
+  background-color: #f3edff;
+}
+
+.modal-title {
+  color: #4c1d95;
+}
+
+/* PAGINACIÓN */
+.page-item.active .page-link {
+  background-color: #6d28d9 !important;
+  border-color: #6d28d9 !important;
+}
+
+.page-link {
+  color: #6d28d9;
+}
+
+/* ENLACES */
+a {
+  --bs-link-color-rgb: 109, 40, 217;
+}
+
+/* TÍTULOS */
+h1, h2, h3 {
+  color: #4c1d95;
+}
+
+/* BARRAS DE PROGRESO */
+.progress-bar {
+  background-color: #7c3aed !important;
+}
+
+/* CHECKBOX Y RADIO */
+.form-check-input:checked {
+  background-color: #6d28d9;
+  border-color: #6d28d9;
+}
+
+/* SELECCIÓN DE TEXTO */
+::selection {
+  background-color: #c4b5fd;
+  color: #2e1065;
+}

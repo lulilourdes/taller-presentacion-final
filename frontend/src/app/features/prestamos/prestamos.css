@@ -1,0 +1,541 @@
+
+/* ============================================
+   TEMA VIOLETA - SISTEMA BIBLIOTECARIO
+   MORADO MEDIO + DEGRADADOS + TEXTO BLANCO
+   ============================================ */
+
+:host {
+  display: block;
+  color: #ffffff;
+  --fondo-medio: #795a99;
+  --fondo-claro: #906fb0;
+  --morado-profundo: #321449;
+  --morado-principal: #66358f;
+  --borde-lila: #dec8ef;
+}
+
+/* FONDO DEL COMPONENTE */
+.container-fluid {
+  min-height: 76vh;
+  padding: 20px;
+  border-radius: 17px;
+  color: white;
+  background: linear-gradient(
+    135deg,
+    #664586 0%,
+    #805fa0 55%,
+    #9d7bb9 100%
+  ) !important;
+}
+
+/* TARJETAS */
+.card {
+  overflow: hidden;
+  background: #795a99 !important;
+  border: 1px solid #d4b9e8 !important;
+  border-radius: 15px;
+  box-shadow:
+    0 7px 23px rgba(43, 17, 71, .20) !important;
+}
+
+/* ENCABEZADOS CON DEGRADADO */
+.card-header,
+.modal-header {
+  background: linear-gradient(
+    110deg,
+    #321449 0%,
+    #66358f 52%,
+    #a174c3 100%
+  ) !important;
+  border-bottom: 1px solid #c9a6e2 !important;
+  color: #fff !important;
+  padding: 18px 21px;
+}
+
+.card-header h5,
+.modal-title {
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+/* CUERPO DE TARJETAS */
+.card-body {
+  background: linear-gradient(
+    135deg,
+    #70518f 0%,
+    #8766a5 100%
+  ) !important;
+  color: #ffffff !important;
+  padding: 20px;
+}
+
+/* ELIMINAR FONDO BLANCO DE CONTENEDORES */
+.card-body.p-0 {
+  padding: 0 !important;
+}
+
+.card-footer,
+.modal-footer {
+  background: linear-gradient(
+    90deg,
+    #654383,
+    #805e9e
+  ) !important;
+  border-top: 1px solid #c9a6e2 !important;
+  color: white !important;
+  padding: 15px 18px;
+}
+
+/* LETRAS BLANCAS */
+.form-label,
+.card-body h5,
+.card-body h6,
+.card-body p,
+.card-body strong,
+.modal-body strong,
+.modal-body p,
+.text-muted,
+.text-secondary {
+  color: #ffffff !important;
+}
+
+.form-label {
+  font-weight: 700;
+}
+
+/* CAMPOS DE TEXTO Y SELECT */
+.form-control,
+.form-select {
+  background-color: #9372b1 !important;
+  color: #ffffff !important;
+  border: 1px solid #e1c9f3 !important;
+  border-radius: 9px;
+  min-height: 40px;
+}
+
+.form-control::placeholder {
+  color: #f1e5fa !important;
+  opacity: 1;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: #835fa5 !important;
+  color: white !important;
+  border-color: #ffffff !important;
+  box-shadow:
+    0 0 0 3px rgba(255,255,255,.2) !important;
+}
+
+/* OPCIONES DEL SELECT */
+.form-select option {
+  background-color: #654383;
+  color: white;
+}
+
+/* BOTONES PRINCIPALES */
+.btn-primary,
+.btn-success,
+.btn-outline-primary {
+  background: linear-gradient(
+    110deg,
+    #4c226e,
+    #8954b0
+  ) !important;
+  color: #ffffff !important;
+  border: 1px solid #e1c9f3 !important;
+  font-weight: 600;
+}
+
+.btn-primary:hover,
+.btn-success:hover,
+.btn-outline-primary:hover {
+  background: linear-gradient(
+    110deg,
+    #35164f,
+    #6f3997
+  ) !important;
+  color: white !important;
+}
+
+/* BOTÓN CANCELAR */
+.btn-secondary {
+  background: #8d6aa8 !important;
+  color: white !important;
+  border-color: #dec8ef !important;
+}
+
+/* BOTONES DE MODIFICACIÓN */
+.btn-outline-warning,
+.btn-outline-info,
+.btn-outline-success,
+.btn-outline-dark {
+  background: #704993 !important;
+  color: white !important;
+  border: 1px solid #dec8ef !important;
+}
+
+.btn-outline-warning:hover,
+.btn-outline-info:hover,
+.btn-outline-success:hover,
+.btn-outline-dark:hover {
+  background: #4e2673 !important;
+  color: white !important;
+}
+
+/* BAJA / ELIMINACIÓN */
+.btn-danger,
+.btn-outline-danger {
+  background: #925077 !important;
+  color: #ffffff !important;
+  border-color: #e7bbd5 !important;
+}
+
+.btn-danger:hover,
+.btn-outline-danger:hover {
+  background: #a63766 !important;
+  color: white !important;
+}
+
+/* BOTONES DE FILTRO */
+.btn-group .btn {
+  background: #785397 !important;
+  color: white !important;
+  border-color: #d4b9e8 !important;
+}
+
+.btn-group .btn:hover {
+  background: #9d73bc !important;
+  color: white !important;
+}
+
+.btn-check:checked + .btn {
+  background: linear-gradient(
+    110deg,
+    #381653,
+    #73409e
+  ) !important;
+  color: white !important;
+  border-color: white !important;
+}
+
+/* TABLAS */
+.table-responsive {
+  overflow-x: auto;
+  border-radius: 11px;
+}
+
+.table {
+  --bs-table-bg: #795a99;
+  --bs-table-color: #ffffff;
+  --bs-table-border-color: #b191cb;
+  --bs-table-hover-bg: #a27fbc;
+  --bs-table-hover-color: #ffffff;
+
+  margin: 0;
+  color: #ffffff !important;
+}
+
+.table > thead > tr > th {
+  background: #442064 !important;
+  color: white !important;
+  border-color: #805ba0 !important;
+  font-weight: 700;
+  padding: 14px 12px;
+  white-space: nowrap;
+}
+
+.table > tbody > tr > td,
+.table > tbody > tr > th {
+  background: #795a99 !important;
+  color: white !important;
+  border-color: #b191cb !important;
+  padding: 13px 12px;
+  vertical-align: middle;
+}
+
+.table > tbody > tr:nth-child(even) > td,
+.table > tbody > tr:nth-child(even) > th {
+  background: #8967a6 !important;
+}
+
+.table > tbody > tr:hover > td,
+.table > tbody > tr:hover > th {
+  background: #a27fbc !important;
+}
+
+/* ESTADOS Y CONTADORES */
+.badge {
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.badge.bg-primary,
+.badge.bg-success {
+  background: #52257a !important;
+  color: white !important;
+}
+
+.badge.bg-secondary {
+  background: #684187 !important;
+  color: white !important;
+}
+
+.badge.bg-info,
+.badge.bg-warning,
+.badge.bg-light {
+  background: #c6a5df !important;
+  color: #35164f !important;
+}
+
+.badge.bg-danger {
+  background: #965276 !important;
+  color: white !important;
+}
+
+/* PAGINACIÓN */
+.page-link {
+  background: #765496 !important;
+  color: white !important;
+  border: 1px solid #d4b9e8 !important;
+  font-weight: 600;
+}
+
+.page-link:hover {
+  background: #9d73bc !important;
+  color: white !important;
+}
+
+.page-item.active .page-link {
+  background: #442064 !important;
+  color: white !important;
+  border-color: #ebd8fa !important;
+}
+
+.page-item.disabled .page-link {
+  background: #70518d !important;
+  color: #e7d9f4 !important;
+  opacity: .7;
+}
+
+/* VENTANAS MODALES */
+.modal-content {
+  background: #795a99 !important;
+  color: #ffffff !important;
+  border: 1px solid #d4b9e8 !important;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.modal-body {
+  background: linear-gradient(
+    135deg,
+    #70518f,
+    #8766a5
+  ) !important;
+  color: white !important;
+  padding: 22px;
+}
+
+.modal-body h4,
+.modal-body h5,
+.modal-body h6 {
+  color: #ffffff !important;
+}
+
+.modal-body .list-group-item {
+  color: #ffffff !important;
+}
+
+/* LISTAS DE SELECCIÓN */
+.list-group-item {
+  background: #795a99 !important;
+  color: #ffffff !important;
+  border-color: #b191cb !important;
+}
+
+.list-group-item:nth-child(even) {
+  background: #8967a6 !important;
+}
+
+.list-group-item:hover {
+  background: #a27fbc !important;
+}
+
+.form-check-input:checked {
+  background-color: #542478 !important;
+  border-color: #e1c9f3 !important;
+}
+
+/* MENSAJES */
+.alert-success {
+  background: #684787 !important;
+  color: white !important;
+  border: 1px solid #d4b9e8 !important;
+}
+
+.alert-danger {
+  background: #874665 !important;
+  color: white !important;
+  border: 1px solid #e8b5cf !important;
+}
+
+/* INDICADOR DE CARGA */
+.spinner-border.text-primary {
+  color: #f0dfff !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .container-fluid {
+    padding: 12px;
+  }
+
+  .card-body {
+    padding: 15px;
+  }
+
+  .card-body.p-0 {
+    padding: 0 !important;
+  }
+
+  .card-footer {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+  }
+}
+
+/* =====================================
+   GESTIÓN DE PRÉSTAMOS - AJUSTES
+   ===================================== */
+
+/* NUEVO PRÉSTAMO */
+.card-header .btn-success {
+  background: linear-gradient(
+    110deg, #75419c, #ac7dce
+  ) !important;
+  color: white !important;
+  border-color: #e9d5f8 !important;
+  font-weight: 700;
+}
+
+/* TÍTULOS DE SECCIONES DEL FORMULARIO */
+.modal-body h6.text-primary,
+.modal-body h6.fw-bold {
+  color: #ffffff !important;
+  border-bottom: 1px solid #c8a9e0;
+  padding-bottom: 10px;
+}
+
+/* LISTA DE EJEMPLARES DISPONIBLES */
+.lista-ejemplares {
+  max-height: 360px;
+  overflow-y: auto;
+  background: #795a99 !important;
+  border: 1px solid #d4b9e8 !important;
+  border-radius: 11px !important;
+}
+
+.lista-ejemplares .list-group-item {
+  display: flex;
+  background: #795a99 !important;
+  color: #ffffff !important;
+  padding: 13px;
+  border-color: #b191cb !important;
+  cursor: pointer;
+}
+
+.lista-ejemplares .list-group-item:nth-child(even) {
+  background: #8967a6 !important;
+}
+
+.lista-ejemplares .list-group-item:hover {
+  background: #a27fbc !important;
+}
+
+.lista-ejemplares .flex-grow-1 {
+  color: #ffffff !important;
+}
+
+/* CASILLAS */
+.lista-ejemplares .form-check-input {
+  border: 1px solid #f0deff !important;
+  cursor: pointer;
+}
+
+.lista-ejemplares .form-check-input:checked {
+  background: #52257a !important;
+  border-color: #ffffff !important;
+}
+
+/* CONTADOR DE EJEMPLARES */
+.modal-body .badge.bg-success {
+  background: #4c226e !important;
+  color: white !important;
+  border: 1px solid #d4b9e8;
+}
+
+/* FECHAS Y CAMPOS DEL MODAL */
+.modal-body input[type="date"] {
+  color-scheme: dark;
+}
+
+/* TABLA DEL DETALLE DE PRÉSTAMO */
+.modal-body .table > thead > tr > th {
+  background: #442064 !important;
+  color: white !important;
+}
+
+.modal-body .table > tbody > tr > td {
+  color: white !important;
+}
+
+/* DIFERENCIAR ESTADOS */
+.table .badge.bg-success {
+  background: #54257c !important;
+  color: white !important;
+}
+
+.table .badge.bg-danger {
+  background: #934b70 !important;
+  color: white !important;
+}
+
+.table .badge.bg-warning {
+  background: #ba94d8 !important;
+  color: #2f1645 !important;
+}
+
+/* CABECERA AL ANULAR */
+.modal-header.bg-danger {
+  background: linear-gradient(
+    110deg, #542344, #864067, #ab729a
+  ) !important;
+}
+
+/* SCROLL */
+.lista-ejemplares::-webkit-scrollbar {
+  width: 8px;
+}
+
+.lista-ejemplares::-webkit-scrollbar-track {
+  background: #654383;
+  border-radius: 10px;
+}
+
+.lista-ejemplares::-webkit-scrollbar-thumb {
+  background: #d0b1e8;
+  border-radius: 10px;
+}
+
+/* PANTALLAS PEQUEÑAS */
+@media (max-width: 768px) {
+  .lista-ejemplares {
+    max-height: 260px;
+  }
+}

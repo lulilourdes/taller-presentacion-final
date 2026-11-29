@@ -1,0 +1,47 @@
+.toast-stack {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2100;
+  width: min(92vw, 440px);
+  pointer-events: none;
+}
+
+.toast-notificacion {
+  pointer-events: auto;
+  border-radius: 0.85rem;
+  animation: toast-entrada 0.22s ease-out;
+}
+
+.toast-success {
+  background: linear-gradient(135deg, #15803d 0%, #22c55e 100%);
+}
+
+.toast-danger {
+  background: linear-gradient(135deg, #991b1b 0%, #ef4444 100%);
+}
+
+.toast-warning {
+  background: linear-gradient(135deg, #92400e 0%, #f59e0b 100%);
+}
+
+.toast-info {
+  background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%);
+}
+
+.toast-icono {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+@keyframes toast-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

@@ -1,0 +1,130 @@
+<div class="inicio-dashboard">
+
+  <!-- BIENVENIDA PRINCIPAL -->
+  <section class="bienvenida">
+    <div class="bienvenida-contenido">
+
+      <div class="etiqueta-sistema">
+        <i class="bi bi-stars"></i>
+        SISTEMA DE CONTROL E INVENTARIO BIBLIOTECARIO
+      </div>
+
+      <h1>
+        Bienvenido a tu
+        <span>Biblioteca Digital</span>
+      </h1>
+
+      <p>
+        Organiza tus libros, administra los ejemplares
+        y controla los préstamos y devoluciones
+        desde una plataforma centralizada.
+      </p>
+
+      <div class="acciones-bienvenida">
+        <a routerLink="/catalogo" class="boton-claro">
+          <i class="bi bi-search"></i>
+          Explorar catálogo
+        </a>
+
+        <a routerLink="/prestamos" class="boton-transparente">
+          <i class="bi bi-plus-circle"></i>
+          Registrar préstamo
+        </a>
+      </div>
+
+    </div>
+
+    <div class="decoracion-libro">
+      <i class="bi bi-book-half"></i>
+    </div>
+  </section>
+
+  <!-- TITULO DE MODULOS -->
+  <div class="seccion-titulo">
+    <div>
+      <h2>
+        <i class="bi bi-grid-fill"></i>
+        Módulos principales
+      </h2>
+      <p>Accede rápidamente a las funciones de la biblioteca.</p>
+    </div>
+
+    <div class="fecha-panel">
+      <i class="bi bi-calendar3"></i>
+      {{ fechaActual | date:'dd/MM/yyyy' }}
+    </div>
+  </div>
+
+  <!-- TARJETAS DE MODULOS -->
+  <div class="grid-modulos">
+
+    @for (modulo of modulos; track modulo.ruta) {
+
+      <a class="modulo-card" [routerLink]="modulo.ruta">
+
+        <div class="modulo-icono">
+          <i class="bi" [class]="modulo.icono"></i>
+        </div>
+
+        <div class="modulo-informacion">
+          <h3>{{ modulo.titulo }}</h3>
+          <p>{{ modulo.descripcion }}</p>
+        </div>
+
+        <div class="modulo-enlace">
+          <span>{{ modulo.etiqueta }}</span>
+          <i class="bi bi-arrow-right"></i>
+        </div>
+
+      </a>
+
+    }
+
+  </div>
+
+  <!-- ACCESOS RAPIDOS -->
+  <section class="panel-accesos">
+
+    <div class="panel-encabezado">
+      <div>
+        <h2>
+          <i class="bi bi-lightning-charge-fill"></i>
+          Accesos rápidos
+        </h2>
+
+        <p>
+          Otras herramientas para administrar la biblioteca.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-accesos">
+
+      @for (acceso of accesos; track acceso.ruta) {
+
+        <a class="acceso-item" [routerLink]="acceso.ruta">
+          <div class="acceso-icono">
+            <i class="bi" [class]="acceso.icono"></i>
+          </div>
+
+          <span>{{ acceso.titulo }}</span>
+
+          <i class="bi bi-chevron-right flecha-acceso"></i>
+        </a>
+
+      }
+
+    </div>
+
+  </section>
+
+  <!-- MENSAJE INFERIOR -->
+  <div class="mensaje-final">
+    <i class="bi bi-info-circle"></i>
+    <span>
+      Selecciona un módulo para comenzar a trabajar.
+      Las operaciones se realizan con los permisos de tu usuario.
+    </span>
+  </div>
+
+</div>

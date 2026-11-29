@@ -1,0 +1,564 @@
+<div class="container-fluid mt-3">
+  <div class="card shadow-sm mb-3">
+    <div
+      class="card-header bg-primary text-white d-flex justify-content-between align-items-center"
+    >
+      <h5 class="mb-0"><span class="me-2"></span> Gestión de Textos</h5>
+      <button class="btn btn-success btn-sm" (click)="abrirNuevo()">
+        <span class="me-1"></span> Nuevo Texto
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="row g-3 align-items-end">
+        <div class="col-lg-4">
+          <label class="form-label">🔍 Búsqueda (Presione Enter)</label>
+          <input
+            class="form-control"
+            placeholder="Título, autor o ISBN..."
+            [(ngModel)]="filtroTexto"
+            (keyup.enter)="buscar()"
+          />
+        </div>
+        <div class="col-lg-2">
+          <label class="form-label">Área</label>
+          <select class="form-select" [(ngModel)]="filtroArea" (change)="aplicarFiltros()">
+            <option [ngValue]="0">Todas</option>
+            @for (area of areas; track area.coda) {
+              <option [ngValue]="area.coda">{{ area.nombre }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-lg-2">
+          <label class="form-label">Editorial</label>
+          <select class="form-select" [(ngModel)]="filtroEditorial" (change)="aplicarFiltros()">
+            <option [ngValue]="0">Todas</option>
+            @for (editorial of editoriales; track editorial.code) {
+              <option [ngValue]="editorial.code">{{ editorial.nombre }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-lg-2">
+          <label class="form-label">Tipo</label>
+          <select class="form-select" [(ngModel)]="filtroTipo" (change)="aplicarFiltros()">
+            <option [ngValue]="0">Todos</option>
+            @for (tipo of tipos; track tipo.codtipo) {
+              <option [ngValue]="tipo.codtipo">{{ tipo.nombre }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-lg-2">
+          <label class="form-label d-block">Estado</label>
+          <div class="btn-group w-100" role="group">
+            <input
+              class="btn-check"
+              type="radio"
+              name="estadoTexto"
+              id="textoTodos"
+              [value]="-1"
+              [(ngModel)]="filtroEstado"
+              (change)="aplicarFiltros()"
+            />
+            <label class="btn btn-outline-secondary btn-sm" for="textoTodos">Todos</label>
+            <input
+              class="btn-check"
+              type="radio"
+              name="estadoTexto"
+              id="textoActivos"
+              [value]="1"
+              [(ngModel)]="filtroEstado"
+              (change)="aplicarFiltros()"
+            />
+            <label class="btn btn-outline-success btn-sm" for="textoActivos">Activos</label>
+            <input
+              class="btn-check"
+              type="radio"
+              name="estadoTexto"
+              id="textoBajas"
+              [value]="0"
+              [(ngModel)]="filtroEstado"
+              (change)="aplicarFiltros()"
+            />
+            <label class="btn btn-outline-danger btn-sm" for="textoBajas">Bajas</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  @if (cargando) {
+    <div class="text-center my-5">
+      <div class="spinner-border text-primary"></div>
+      <p class="mt-2 text-muted">Cargando textos...</p>
+    </div>
+  } @else {
+    <div class="card shadow-sm">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+              <tr>
+                <th>Código</th>
+                <th>Título</th>
+                <th>Autor(es)</th>
+                <th>Área</th>
+                <th>Editorial</th>
+                <th>Tipo</th>
+                <th class="text-center">PDF</th>
+                <th class="text-center">Estado</th>
+                <th class="text-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (texto of textos; track texto.codt) {
+                <tr>
+                  <td>{{ texto.codt }}</td>
+                  <td>
+                    <div class="fw-semibold">{{ texto.titulo }}</div>
+                    @if (texto.isbn) {
+                      <small class="text-muted">ISBN: {{ texto.isbn }}</small>
+                    }
+                  </td>
+                  <td class="small">{{ autoresDelTexto(texto) }}</td>
+                  <td class="small">{{ texto.area.nombre || '—' }}</td>
+                  <td class="small">{{ texto.editorial.nombre || '—' }}</td>
+                  <td class="small">{{ texto.tipo?.nombre || '—' }}</td>
+                  <td class="text-center">
+                    @if (texto.docum) {
+                      <span class="badge bg-info text-dark">PDF</span>
+                    } @else {
+                      <span class="badge bg-secondary">—</span>
+                    }
+                  </td>
+                  <td class="text-center">
+                    <span class="badge" [ngClass]="texto.estado === 1 ? 'bg-success' : 'bg-danger'">
+                      {{ texto.estado === 1 ? 'Activo' : 'Baja' }}
+                    </span>
+                  </td>
+                  <td class="text-center">
+                    <div class="btn-group btn-group-sm" role="group">
+                      <button
+                        class="btn btn-outline-warning"
+                        title="Modificar"
+                        (click)="abrirEditar(texto)"
+                      >
+                        ✏️
+                      </button>
+
+                      <button
+                        class="btn btn-outline-info"
+                        title="Ver detalle"
+                        (click)="verDetalle(texto)"
+                      >
+                        👁️
+                      </button>
+                      @if (texto.docum) {
+                        <button
+                          class="btn btn-outline-dark"
+                          title="Abrir PDF"
+                          (click)="abrirPdf(texto)"
+                        >
+                          📄
+                        </button>
+                      }
+                      @if (texto.estado === 1) {
+                        <button
+                          class="btn btn-outline-danger"
+                          title="Dar de baja"
+                          (click)="pedirBaja(texto)"
+                        >
+                          🗑️
+                        </button>
+                      } @else {
+                        <button
+                          class="btn btn-outline-success"
+                          title="Habilitar"
+                          (click)="pedirHabilitar(texto)"
+                        >
+                          🔄
+                        </button>
+                      }
+                    </div>
+                  </td>
+                </tr>
+              }
+              @if (textos.length === 0) {
+                <tr>
+                  <td colspan="9" class="text-center py-4 text-muted">
+                    No se encontraron textos con los filtros seleccionados.
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card-footer d-flex justify-content-between align-items-center">
+        <small class="text-muted">
+          Página {{ pagina + 1 }} de {{ totalPages }} · {{ totalElements }} registros
+        </small>
+        <ul class="pagination pagination-sm mb-0">
+          <li class="page-item" [class.disabled]="pagina === 0">
+            <button class="page-link" [disabled]="pagina === 0" (click)="cambiarPagina(pagina - 1)">
+              Anterior
+            </button>
+          </li>
+          @for (indice of paginas; track indice) {
+            <li class="page-item" [class.active]="indice === pagina">
+              <button class="page-link" (click)="cambiarPagina(indice)">{{ indice + 1 }}</button>
+            </li>
+          }
+          <li class="page-item" [class.disabled]="pagina >= totalPages - 1">
+            <button
+              class="page-link"
+              [disabled]="pagina >= totalPages - 1"
+              (click)="cambiarPagina(pagina + 1)"
+            >
+              Siguiente
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  }
+</div>
+
+<
+@if (modalFormulario) {
+  <div
+    class="modal modal-texto-formulario d-block bg-dark bg-opacity-50 fade show"
+    tabindex="-1"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content shadow-lg">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title">
+            {{ esEdicion ? ' Modificar Texto' : ' Adicionar Texto' }}
+          </h5>
+          <button
+            class="btn-close btn-close-white"
+            type="button"
+            (click)="cerrarFormulario()"
+          ></button>
+        </div>
+        <form class="formulario-texto-scroll" (ngSubmit)="guardar()">
+          <div class="modal-body">
+            @if (errorFormulario) {
+              <div class="alert alert-danger py-2">{{ errorFormulario }}</div>
+            }
+            <div class="row g-3">
+              <div class="col-md-9">
+                <label class="form-label">Título <span class="text-danger">*</span></label>
+                <input
+                  class="form-control"
+                  name="titulo"
+                  maxlength="150"
+                  required
+                  [(ngModel)]="formulario.titulo"
+                />
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">Edición</label>
+                <input
+                  class="form-control"
+                  name="edicion"
+                  type="number"
+                  min="1"
+                  [(ngModel)]="formulario.edicion"
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Área <span class="text-danger">*</span></label>
+                <select
+                  class="form-select"
+                  name="area"
+                  [ngModel]="formulario.area?.coda ?? null"
+                  (ngModelChange)="setArea($event)"
+                  required
+                >
+                  <option [ngValue]="null">Seleccione un área</option>
+                  @for (area of areas; track area.coda) {
+                    <option [ngValue]="area.coda">{{ area.nombre }}</option>
+                  }
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Editorial <span class="text-danger">*</span></label>
+                <select
+                  class="form-select"
+                  name="editorial"
+                  [ngModel]="formulario.editorial?.code ?? null"
+                  (ngModelChange)="setEditorial($event)"
+                  required
+                >
+                  <option [ngValue]="null">Seleccione una editorial</option>
+                  @for (editorial of editoriales; track editorial.code) {
+                    <option [ngValue]="editorial.code">{{ editorial.nombre }}</option>
+                  }
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label d-block">Tipo <span class="text-danger">*</span></label>
+                <div class="d-flex flex-wrap gap-3">
+                  @for (tipo of tipos; track tipo.codtipo) {
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        name="codtipoRadio"
+                        [id]="'tipo-' + tipo.codtipo"
+                        [value]="tipo.codtipo"
+                        [(ngModel)]="formulario.codtipo"
+                        required
+                      />
+                      <label class="form-check-label" [for]="'tipo-' + tipo.codtipo">
+                        {{ tipo.nombre }}
+                        @if (tipo.sw === 1) {
+                          <span class="badge bg-info text-dark ms-1">Digital</span>
+                        } @else {
+                          <span class="badge bg-secondary ms-1">Impreso</span>
+                        }
+                      </label>
+                    </div>
+                  }
+                  @if (tipos.length === 0) {
+                    <span class="text-muted small">No hay tipos activos.</span>
+                  }
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">ISBN</label>
+                <input
+                  class="form-control"
+                  name="isbn"
+                  maxlength="20"
+                  [(ngModel)]="formulario.isbn"
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Fecha de publicación</label>
+                <input
+                  class="form-control"
+                  name="fechapub"
+                  type="date"
+                  [(ngModel)]="formulario.fechapub"
+                />
+              </div>
+              <div class="col-12">
+                <label class="form-label">Resumen</label>
+                <textarea
+                  class="form-control"
+                  name="resumen"
+                  rows="3"
+                  maxlength="1000"
+                  [(ngModel)]="formulario.resumen"
+                ></textarea>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Autores</label>
+                <div class="border rounded p-3 autores-lista">
+                  @for (autor of autores; track autor.coda) {
+                    <div class="form-check form-check-inline">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        [id]="'autor-' + autor.coda"
+                        [checked]="autoresSeleccionados.includes(autor.coda)"
+                        (change)="toggleAutor(autor.coda, $event)"
+                      />
+                      <label class="form-check-label" [for]="'autor-' + autor.coda">
+                        {{ autor.nombre }} {{ autor.ap || '' }} {{ autor.am || '' }}
+                      </label>
+                    </div>
+                  }
+                  @if (autores.length === 0) {
+                    <span class="text-muted small">No hay autores activos.</span>
+                  }
+                </div>
+              </div>
+              @if (requierePdf) {
+                <div class="col-12">
+                  <label class="form-label">Documento PDF <span class="text-danger">*</span></label>
+                  <input
+                    #archivoInput
+                    class="form-control"
+                    type="file"
+                    accept="application/pdf"
+                    (change)="seleccionarArchivo($event)"
+                  />
+                  <div class="form-text">
+                    Máximo 1 MB. El tipo seleccionado es digital (SW = 1).
+                  </div>
+                  @if (nombreArchivo) {
+                    <div class="mt-2 d-flex align-items-center gap-2">
+                      <span class="badge bg-success">{{ nombreArchivo }}</span>
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-outline-danger"
+                        (click)="quitarArchivo()"
+                      >
+                        Quitar
+                      </button>
+                    </div>
+                  }
+                  @if (esEdicion && tienePdf) {
+                    <div class="form-text text-success">
+                      Ya existe un PDF cargado. Si no selecciona otro, se conserva el actual.
+                    </div>
+                  }
+                </div>
+              } @else if (formulario.codtipo) {
+                <div class="col-12">
+                  <div class="alert alert-secondary py-2 mb-0">
+                    El tipo seleccionado no requiere documento PDF.
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" (click)="cerrarFormulario()">
+              Cancelar
+            </button>
+            <button type="submit" class="btn btn-primary">
+              {{ esEdicion ? '💾 Actualizar' : '💾 Guardar' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- MODAL CONFIRMACION -->
+@if (modalConfirmacion) {
+  <div
+    class="modal d-block bg-dark bg-opacity-50 fade show"
+    tabindex="-1"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content shadow-lg">
+        <div
+          class="modal-header"
+          [ngClass]="accionPendiente === 'baja' ? 'bg-danger text-white' : 'bg-primary text-white'"
+        >
+          <h5 class="modal-title">Confirmación de operación</h5>
+          <button
+            class="btn-close btn-close-white"
+            type="button"
+            (click)="cerrarConfirmacion()"
+          ></button>
+        </div>
+        <div class="modal-body">
+          @if (accionPendiente === 'guardar') {
+            <p class="mb-0">
+              ¿Está seguro de {{ esEdicion ? 'modificar' : 'registrar' }} este texto?
+            </p>
+          } @else if (accionPendiente === 'baja') {
+            <p class="mb-0">
+              ¿Está seguro de dar de baja el texto
+              <strong>{{ textoSeleccionado?.titulo }}</strong
+              >?
+            </p>
+          } @else {
+            <p class="mb-0">
+              ¿Desea habilitar el texto <strong>{{ textoSeleccionado?.titulo }}</strong
+              >?
+            </p>
+          }
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="cerrarConfirmacion()"
+            [disabled]="procesando"
+          >
+            Cancelar
+          </button>
+          <button
+            type="button"
+            class="btn"
+            [ngClass]="accionPendiente === 'baja' ? 'btn-danger' : 'btn-success'"
+            (click)="ejecutarConfirmacion()"
+            [disabled]="procesando"
+          >
+            {{ procesando ? 'Procesando...' : 'Confirmar' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- MODAL DETALLE -->
+@if (modalDetalle && textoSeleccionado) {
+  <div
+    class="modal d-block bg-dark bg-opacity-50 fade show"
+    tabindex="-1"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content shadow-lg">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title">👁️ Detalle del Texto</h5>
+          <button
+            class="btn-close btn-close-white"
+            type="button"
+            (click)="cerrarDetalle()"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <h4 class="fw-bold">{{ textoSeleccionado.titulo }}</h4>
+          <div class="row g-3 mt-1">
+            <div class="col-md-6"><strong>Código:</strong> {{ textoSeleccionado.codt }}</div>
+            <div class="col-md-6"><strong>ISBN:</strong> {{ textoSeleccionado.isbn || '—' }}</div>
+            <div class="col-md-6">
+              <strong>Área:</strong> {{ textoSeleccionado.area.nombre || '—' }}
+            </div>
+            <div class="col-md-6">
+              <strong>Editorial:</strong> {{ textoSeleccionado.editorial.nombre || '—' }}
+            </div>
+            <div class="col-md-6">
+              <strong>Tipo:</strong> {{ textoSeleccionado.tipo?.nombre || '—' }}
+            </div>
+            <div class="col-md-6">
+              <strong>Edición:</strong> {{ textoSeleccionado.edicion || '—' }}
+            </div>
+            <div class="col-md-6">
+              <strong>Fecha publicación:</strong> {{ textoSeleccionado.fechapub || '—' }}
+            </div>
+            <div class="col-md-6">
+              <strong>Estado:</strong>
+              <span
+                class="badge"
+                [ngClass]="textoSeleccionado.estado === 1 ? 'bg-success' : 'bg-danger'"
+              >
+                {{ textoSeleccionado.estado === 1 ? 'Activo' : 'Baja' }}
+              </span>
+            </div>
+            <div class="col-12">
+              <strong>Autores:</strong> {{ autoresDelTexto(textoSeleccionado) }}
+            </div>
+            <div class="col-12">
+              <strong>Resumen:</strong>
+              <p class="mb-0 text-muted">{{ textoSeleccionado.resumen || 'Sin resumen.' }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          @if (textoSeleccionado.docum) {
+            <button class="btn btn-outline-dark" (click)="abrirPdf(textoSeleccionado)">
+              📄 Abrir PDF
+            </button>
+          }
+          <button class="btn btn-secondary" (click)="cerrarDetalle()">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

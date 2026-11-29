@@ -1,0 +1,326 @@
+<div class="container-fluid mt-3">
+  <div class="card shadow-sm mb-3">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h5 class="mb-0"><span class="me-2"></span> Gestión de Préstamos de Ejemplares</h5>
+      <button class="btn btn-success btn-sm" (click)="abrirNuevo()">
+        <span class="me-1"></span> Nuevo Préstamo
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-2">
+          <label class="form-label">Desde</label>
+          <input class="form-control" type="date" [(ngModel)]="filtroDesde" (change)="aplicarFiltros()" />
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Hasta</label>
+          <input class="form-control" type="date" [(ngModel)]="filtroHasta" (change)="aplicarFiltros()" />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Estudiante</label>
+          <input
+            class="form-control"
+            placeholder="Nombre o CI (Presione Enter)"
+            [(ngModel)]="filtroEstudiante"
+            (keyup.enter)="aplicarFiltros()"
+          />
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Estado</label>
+          <select class="form-select" [(ngModel)]="filtroEstado" (change)="aplicarFiltros()">
+            <option [ngValue]="null">Todos</option>
+            <option [ngValue]="1">Activos</option>
+            <option [ngValue]="0">Anulados</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <button class="btn btn-outline-primary w-100" (click)="aplicarFiltros()">🔍 Buscar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  @if (cargando) {
+    <div class="text-center my-5">
+      <div class="spinner-border text-primary"></div>
+      <p class="mt-2 text-muted">Cargando préstamos...</p>
+    </div>
+  } @else {
+    <div class="card shadow-sm">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+              <tr>
+                <th>Código</th>
+                <th>Fecha</th>
+                <th>Estudiante</th>
+                <th>CI</th>
+                <th>Inicio</th>
+                <th>Fin</th>
+                <th>Tipo</th>
+                <th class="text-center">Ejemplares</th>
+                <th class="text-center">Estado</th>
+                <th class="text-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (prestamo of prestamosPagina; track prestamo.codp) {
+                <tr>
+                  <td class="fw-semibold">{{ prestamo.codp }}</td>
+                  <td>{{ prestamo.fecha | date: 'dd/MM/yyyy' }}</td>
+                  <td>{{ prestamo.estudiante }}</td>
+                  <td>{{ prestamo.ci }}</td>
+                  <td>{{ prestamo.fini | date: 'dd/MM/yyyy' }}</td>
+                  <td>{{ prestamo.ffin | date: 'dd/MM/yyyy' }}</td>
+                  <td>
+                    <span class="badge" [ngClass]="prestamo.tipopres === 1 ? 'bg-primary' : 'bg-info text-dark'">
+                      {{ tipoPrestamo(prestamo.tipopres) }}
+                    </span>
+                  </td>
+                  <td class="text-center">
+                    <span class="badge bg-secondary">{{ prestamo.detalles.length }}</span>
+                  </td>
+                  <td class="text-center">
+                    <span class="badge" [ngClass]="prestamo.estado === 1 ? 'bg-success' : 'bg-danger'">
+                      {{ prestamo.estado === 1 ? 'Activo' : 'Anulado' }}
+                    </span>
+                  </td>
+                  <td class="text-center">
+                    <div class="btn-group btn-group-sm">
+                      <button class="btn btn-outline-info" title="Ver detalle" (click)="verDetalle(prestamo)">
+                        👁️
+                      </button>
+                      @if (prestamo.estado === 1) {
+                        <button class="btn btn-outline-danger" title="Anular préstamo" (click)="pedirAnular(prestamo)">
+                          🗑️
+                        </button>
+                      }
+                    </div>
+                  </td>
+                </tr>
+              }
+              @if (prestamosPagina.length === 0) {
+                <tr>
+                  <td colspan="10" class="text-center py-4 text-muted">
+                    No se encontraron préstamos con los filtros seleccionados.
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card-footer d-flex justify-content-between align-items-center">
+        <small class="text-muted">
+          Página {{ pagina + 1 }} de {{ totalPaginas }} · {{ prestamos.length }} préstamos
+        </small>
+        <ul class="pagination pagination-sm mb-0">
+          <li class="page-item" [class.disabled]="pagina === 0">
+            <button class="page-link" [disabled]="pagina === 0" (click)="cambiarPagina(pagina - 1)">
+              Anterior
+            </button>
+          </li>
+          @for (indice of paginas; track indice) {
+            <li class="page-item" [class.active]="indice === pagina">
+              <button class="page-link" (click)="cambiarPagina(indice)">{{ indice + 1 }}</button>
+            </li>
+          }
+          <li class="page-item" [class.disabled]="pagina >= totalPaginas - 1">
+            <button class="page-link" [disabled]="pagina >= totalPaginas - 1" (click)="cambiarPagina(pagina + 1)">
+              Siguiente
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  }
+</div>
+
+<!-- B-12.1 NUEVO PRESTAMO -->
+@if (modalNuevo) {
+  <div class="modal d-block bg-dark bg-opacity-50 fade show" tabindex="-1" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content shadow-lg">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title"> Adicionar Préstamo</h5>
+          <button class="btn-close btn-close-white" type="button" (click)="cerrarNuevo()"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <h6 class="fw-bold text-primary">Datos del préstamo</h6>
+              <div class="mb-3">
+                <label class="form-label">Fecha del préstamo</label>
+                <input class="form-control" type="date" [(ngModel)]="formulario.fecha" />
+              </div>
+              <div class="row g-2">
+                <div class="col-6">
+                  <label class="form-label">Inicio</label>
+                  <input class="form-control" type="date" [(ngModel)]="formulario.fini" />
+                </div>
+                <div class="col-6">
+                  <label class="form-label">Fin</label>
+                  <input class="form-control" type="date" [(ngModel)]="formulario.ffin" />
+                </div>
+              </div>
+              <div class="mt-3">
+                <label class="form-label">Tipo de préstamo</label>
+                <select class="form-select" [(ngModel)]="formulario.tipopres">
+                  <option [ngValue]="1">Normal</option>
+                  <option [ngValue]="2">Especial</option>
+                </select>
+              </div>
+              <div class="mt-3">
+                <label class="form-label">Estudiante</label>
+                <select class="form-select" [(ngModel)]="formulario.ci">
+                  <option [ngValue]="null">Seleccione un estudiante</option>
+                  @for (estudiante of estudiantes; track estudiante.ci) {
+                    <option [ngValue]="estudiante.ci">{{ estudiante.nombre }} · CI {{ estudiante.ci }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            <div class="col-lg-7">
+              <h6 class="fw-bold text-primary d-flex justify-content-between">
+                <span>Ejemplares disponibles</span>
+                <span class="badge bg-success">{{ formulario.codigosInventario.length }} seleccionados</span>
+              </h6>
+              <input
+                class="form-control form-control-sm mb-2"
+                placeholder="Filtrar por título o número de inventario..."
+                [(ngModel)]="filtroEjemplar"
+              />
+              <div class="border rounded lista-ejemplares">
+                @for (ejemplar of ejemplaresFiltrados; track ejemplar.codinv) {
+                  <label class="list-group-item d-flex align-items-center gap-2 border-0 border-bottom">
+                    <input
+                      class="form-check-input mt-0"
+                      type="checkbox"
+                      [checked]="formulario.codigosInventario.includes(ejemplar.codinv)"
+                      (change)="toggleEjemplar(ejemplar.codinv, $event)"
+                    />
+                    <span class="badge bg-secondary">{{ ejemplar.codinv }}</span>
+                    <span class="flex-grow-1">{{ ejemplar.titulo }}</span>
+                  </label>
+                }
+                @if (ejemplaresFiltrados.length === 0) {
+                  <div class="text-center text-muted small py-4">No hay ejemplares disponibles.</div>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" (click)="cerrarNuevo()">Cancelar</button>
+          <button class="btn btn-primary" (click)="guardar()">💾 Guardar préstamo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- DETALLE PRESTAMO -->
+@if (modalDetalle && prestamoSeleccionado) {
+  <div class="modal d-block bg-dark bg-opacity-50 fade show" tabindex="-1" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content shadow-lg">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title"> Préstamo #{{ prestamoSeleccionado.codp }}</h5>
+          <button class="btn-close btn-close-white" type="button" (click)="cerrarDetalle()"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6"><strong>Estudiante:</strong> {{ prestamoSeleccionado.estudiante }}</div>
+            <div class="col-md-6"><strong>CI:</strong> {{ prestamoSeleccionado.ci }}</div>
+            <div class="col-md-6"><strong>Fecha:</strong> {{ prestamoSeleccionado.fecha | date: 'dd/MM/yyyy' }}</div>
+            <div class="col-md-6">
+              <strong>Estado:</strong>
+              <span class="badge" [ngClass]="prestamoSeleccionado.estado === 1 ? 'bg-success' : 'bg-danger'">
+                {{ prestamoSeleccionado.estado === 1 ? 'Activo' : 'Anulado' }}
+              </span>
+            </div>
+            <div class="col-md-6"><strong>Inicio:</strong> {{ prestamoSeleccionado.fini | date: 'dd/MM/yyyy' }}</div>
+            <div class="col-md-6"><strong>Fin:</strong> {{ prestamoSeleccionado.ffin | date: 'dd/MM/yyyy' }}</div>
+            <div class="col-md-6"><strong>Tipo:</strong> {{ tipoPrestamo(prestamoSeleccionado.tipopres) }}</div>
+            <div class="col-md-6"><strong>Registrado por:</strong> {{ prestamoSeleccionado.login }}</div>
+          </div>
+
+          <h6 class="fw-bold mt-4">Ejemplares del préstamo</h6>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>Inventario</th>
+                  <th>Título</th>
+                  <th class="text-center">Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (detalle of prestamoSeleccionado.detalles; track detalle.codinv) {
+                  <tr>
+                    <td>{{ detalle.codinv }}</td>
+                    <td>{{ detalle.titulo }}</td>
+                    <td class="text-center">
+                      <span class="badge" [ngClass]="detalle.estado === 1 ? 'bg-warning text-dark' : 'bg-success'">
+                        {{ detalle.estado === 1 ? 'Pendiente' : 'Devuelto' }}
+                      </span>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="modal-footer">
+          @if (prestamoSeleccionado.estado === 1) {
+            <button class="btn btn-danger" (click)="pedirAnular(prestamoSeleccionado)">🗑️ Anular préstamo</button>
+          }
+          <button class="btn btn-secondary" (click)="cerrarDetalle()">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- CONFIRMACION PRESTAMO -->
+@if (modalConfirmacion) {
+  <div class="modal d-block bg-dark bg-opacity-50 fade show" tabindex="-1" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content shadow-lg">
+        <div
+          class="modal-header"
+          [ngClass]="accionPendiente === 'anular' ? 'bg-danger text-white' : 'bg-primary text-white'"
+        >
+          <h5 class="modal-title">Confirmación de operación</h5>
+          <button class="btn-close btn-close-white" type="button" (click)="cerrarConfirmacion()"></button>
+        </div>
+        <div class="modal-body">
+          @if (accionPendiente === 'guardar') {
+            <p class="mb-0">
+              ¿Registrar el préstamo con
+              <strong>{{ formulario.codigosInventario.length }}</strong> ejemplar(es)?
+            </p>
+          } @else {
+            <p class="mb-0">
+              ¿Anular el préstamo <strong>#{{ prestamoSeleccionado?.codp }}</strong>? Los ejemplares
+              volverán a estar disponibles.
+            </p>
+          }
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" (click)="cerrarConfirmacion()" [disabled]="procesando">Cancelar</button>
+          <button
+            class="btn"
+            [ngClass]="accionPendiente === 'anular' ? 'btn-danger' : 'btn-success'"
+            (click)="ejecutarConfirmacion()"
+            [disabled]="procesando"
+          >
+            {{ procesando ? 'Procesando...' : 'Confirmar' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

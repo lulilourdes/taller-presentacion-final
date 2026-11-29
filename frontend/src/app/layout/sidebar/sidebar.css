@@ -1,0 +1,230 @@
+
+/* ==========================================
+   SIDEBAR - SISTEMA BIBLIOTECARIO
+   MORADO + VIOLETA + LETRAS BLANCAS
+   ========================================== */
+
+:host {
+  display: block;
+  width: 250px;
+  min-width: 250px;
+  min-height: 100%;
+}
+
+/* FONDO GENERAL DEL SIDEBAR */
+:host > .bg-dark {
+  background: linear-gradient(
+    180deg,
+    #37184f 0%,
+    #512c72 35%,
+    #68418b 70%,
+    #8058a1 100%
+  ) !important;
+
+  color: #ffffff !important;
+  min-height: 100vh;
+  padding: 16px !important;
+}
+
+/* LÍNEA DIVISORIA */
+hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #e4c9f7,
+    transparent
+  );
+  opacity: 0.85;
+  margin: 14px 0 20px;
+}
+
+/* NAVEGACIÓN */
+.nav {
+  width: 100%;
+}
+
+.nav-item {
+  width: 100%;
+}
+
+/* ENLACES DEL MENÚ */
+.nav-link {
+  display: flex;
+  align-items: center;
+
+  padding: 11px 13px !important;
+  min-height: 40px;
+
+  border-radius: 10px !important;
+  color: #ffffff !important;
+
+  background: rgba(255,255,255,0.055);
+
+  border: 1px solid rgba(255,255,255,0.15);
+
+  font-size: 0.88rem;
+  font-weight: 500;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* ENLACES SECUNDARIOS */
+.nav-link.text-white-50 {
+  color: #f1e4fc !important;
+  background: rgba(255,255,255,0.035);
+}
+
+/* ICONOS */
+.nav-link i {
+  color: #e9d3fa !important;
+  font-size: 0.98rem;
+
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+/* EFECTO AL PASAR EL MOUSE */
+.nav-link:hover {
+  background: linear-gradient(
+    110deg,
+    #74449c,
+    #9867bc
+  ) !important;
+
+  color: #ffffff !important;
+
+  border-color: #ead5fa !important;
+
+  transform: translateX(5px);
+
+  box-shadow:
+    0 0 7px rgba(255,255,255,0.35),
+    0 0 15px rgba(220,183,255,0.22);
+}
+
+.nav-link:hover i {
+  color: #ffffff !important;
+  transform: translateX(2px);
+}
+
+/* ENLACE ACTIVO */
+.nav-pills .nav-link.active,
+.nav-link.active {
+  background: linear-gradient(
+    110deg,
+    #8a55b4 0%,
+    #aa78ce 100%
+  ) !important;
+
+  color: #ffffff !important;
+
+  border: 1px solid #ffffff !important;
+
+  font-weight: 700;
+
+  box-shadow:
+    0 0 10px rgba(255,255,255,0.4),
+    0 0 20px rgba(210,170,255,0.3);
+}
+
+/* TEXTO E ICONO DEL ENLACE ACTIVO */
+.nav-link.active span,
+.nav-link.active i {
+  color: #ffffff !important;
+}
+
+/* CATEGORÍAS: NOMBRE DEL MENÚ */
+.nav-item > span.text-uppercase {
+  display: block;
+
+  margin-top: 7px;
+  padding: 11px 8px 8px !important;
+
+  color: #f1dcff !important;
+
+  font-size: 0.75rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 1px !important;
+
+  border-bottom: 1px solid rgba(255,255,255,0.22);
+}
+
+/* CATEGORÍAS MÁS LEGIBLES */
+.text-secondary {
+  color: #e9d3fa !important;
+}
+
+/* TEXTO DE ENLACES */
+.nav-link span {
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+/* ENLACES DE PROCESOS */
+.nav-link.ps-3 {
+  padding-left: 17px !important;
+}
+
+/* ICONO DE FLECHA */
+.nav-link .bi-chevron-right {
+  font-size: 0.7rem;
+  color: #d8b8f2 !important;
+}
+
+/* MENSAJE SIN ACCESOS */
+.nav-item.text-muted {
+  color: #f3e5ff !important;
+
+  background: rgba(255,255,255,0.09) !important;
+
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 12px !important;
+
+  padding: 18px 12px !important;
+}
+
+/* ICONO SIN ACCESOS */
+.nav-item.text-muted .text-warning {
+  color: #e1bffa !important;
+}
+
+/* SCROLL */
+:host > .bg-dark {
+  scrollbar-width: thin;
+  scrollbar-color: #b890d7 #512c72;
+}
+
+/* BARRA DE DESPLAZAMIENTO */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #512c72;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #aa82ca;
+  border-radius: 10px;
+}
+
+/* ENFOQUE CON TECLADO */
+.nav-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* ACCESIBILIDAD */
+@media (prefers-reduced-motion: reduce) {
+  .nav-link,
+  .nav-link i {
+    transition: none !important;
+  }
+}

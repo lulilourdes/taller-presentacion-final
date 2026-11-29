@@ -1,0 +1,257 @@
+﻿<nav
+  class="navbar navbar-expand px-3 shadow-sm"
+  style="background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%) !important; min-height: 56px"
+>
+  <div class="container-fluid d-flex align-items-center justify-content-between">
+
+    <div class="d-flex align-items-center gap-3">
+      <button
+        class="btn btn-link text-white p-0 border-0 shadow-none"
+        type="button"
+        (click)="abrirMenu()"
+      >
+        <i class="bi bi-list fs-3"></i>
+      </button>
+
+      <div class="d-flex align-items-center gap-2">
+        <img
+          src="biblioteca.jpg"
+          alt="Logo"
+          width="36"
+          height="36"
+          class="rounded-circle object-fit-cover border border-white border-2"
+        />
+        <span class="fw-bold fs-5 text-white mb-0">Biblioteca</span>
+      </div>
+    </div>
+
+
+    <div
+      class="text-white-50 small text-capitalize fw-light d-none d-md-flex align-items-center gap-1"
+    >
+      <i class="bi bi-calendar3 text-white me-1"></i>
+      <span class="text-white">{{ fechaLiteral }}</span>
+    </div>
+
+
+    <div class="d-flex align-items-center gap-3">
+
+      @if (misRoles.length > 0) {
+        <div
+          class="d-flex align-items-center bg-white bg-opacity-10 border border-white border-opacity-25 rounded px-2 py-1"
+        >
+          <span class="text-white-50 small me-2 d-none d-sm-inline">Rol:</span>
+          <select
+            class="form-select form-select-sm border-0 bg-transparent text-white fw-semibold shadow-none p-0 cursor-pointer"
+            style="width: 110px; color: white"
+            (change)="onCambiarRol($event)"
+          >
+            @for (rol of misRoles; track rol.codr) {
+              <option
+                [value]="rol.codr"
+                [selected]="rol.codr === authService.rolSeleccionado()?.codr"
+                class="text-dark"
+              >
+                {{ rol.nombre }}
+              </option>
+            }
+          </select>
+        </div>
+      }
+
+
+      <button
+        class="btn d-flex flex-column align-items-center gap-1 p-0 border-0 shadow-none text-white"
+        type="button"
+        title="Ver usuario"
+        (click)="abrirUsuario()"
+      >
+        <img
+          [src]="fotoUsuario"
+          (error)="$any($event.target).src = 'xdefecto.png'"
+          [alt]="nombreUsuario"
+          width="36"
+          height="36"
+          class="rounded-circle object-fit-cover border border-2 border-white"
+        />
+        @if (usuarioConectado) {}
+      </button>
+    </div>
+  </div>
+</nav>
+
+
+@if (mostrarUsuario) {
+  <div
+    class="modal fade show d-block"
+    tabindex="-1"
+    style="background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(2px)"
+  >
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content shadow border-0 rounded-4">
+        <div class="modal-header bg-light border-0 pt-4 px-4">
+          <h5 class="modal-title fw-bold" style="color: #5b21b6">
+            <i class="bi bi-person-circle me-2"></i> Perfil de Usuario
+          </h5>
+          <button type="button" class="btn-close" (click)="cerrarUsuario()"></button>
+        </div>
+
+        <div class="modal-body text-center p-4">
+          <div class="mb-3">
+            <img
+              [src]="fotoUsuario"
+              (error)="$any($event.target).src = 'xdefecto.png'"
+              [alt]="nombreUsuario"
+              width="100"
+              height="100"
+              class="rounded-circle object-fit-cover border border-3 border-white shadow"
+            />
+          </div>
+          <h4 class="fw-bold text-dark mb-3">{{ nombreUsuario }}</h4>
+
+          @if (usuarioConectado) {
+            <button
+              class="btn btn-outline-danger w-100 rounded-3 mt-2"
+              type="button"
+              (click)="cerrarSesion()"
+            >
+              <i class="bi bi-box-arrow-right me-2"></i> Desconectar
+            </button>
+          } @else {
+            <p class="text-muted mb-3">Usuario no conectado</p>
+            <button
+              class="btn text-white w-100 rounded-3"
+              style="background-color: #5b21b6"
+              type="button"
+              (click)="abrirLogin()"
+            >
+              <i class="bi bi-box-arrow-in-right me-2"></i> Conectarse
+            </button>
+          }
+        </div>
+
+        <div class="modal-footer bg-light border-0 pb-3 pe-4">
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm rounded-3"
+            (click)="cerrarUsuario()"
+          >
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- MODAL CERRAR SESIÃ“N -->
+@if (mostrarDesconexion) {
+  <div class="modal fade show d-block" tabindex="-1" style="background: rgba(0, 0, 0, 0.5)">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content shadow border-0 rounded-4">
+        <div class="modal-body text-center p-4">
+          <div class="mb-3">
+            <i class="bi bi-check-circle-fill text-success" style="font-size: 60px"></i>
+          </div>
+          <h6 class="fw-bold text-dark mb-3">Cerraste sesion correctamente.</h6>
+          <button
+            type="button"
+            class="btn text-white btn-sm w-100 rounded-3"
+            style="background-color: #5b21b6"
+            (click)="cerrarModalDesconexion()"
+          >
+            Entendido
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- MODAL LOGIN -->
+@if (mostrarLogin) {
+  <div
+    class="modal fade show d-block"
+    tabindex="-1"
+    style="background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(2px)"
+  >
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content shadow border-0 rounded-4">
+        <div class="modal-header bg-light border-0 pt-4 px-4">
+          <h5 class="modal-title fw-bold" style="color: #5b21b6">
+            <i class="bi bi-shield-lock me-2"></i> Autenticacion
+          </h5>
+          <button type="button" class="btn-close" (click)="cerrarLogin()"></button>
+        </div>
+
+        <form (ngSubmit)="iniciarSesion()">
+          <div class="modal-body p-4">
+            @if (mensajeError) {
+              <div class="alert alert-danger py-2 border-0 shadow-sm mb-3">
+                <i class="bi bi-exclamation-triangle me-2"></i> {{ mensajeError }}
+              </div>
+            }
+            <div class="mb-3">
+              <label for="username" class="form-label fw-semibold">Usuario</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0"
+                  ><i class="bi bi-person text-muted"></i
+                ></span>
+                <input
+                  id="username"
+                  name="username"
+                  type="text"
+                  class="form-control border-start-0"
+                  [(ngModel)]="username"
+                  placeholder="Ingrese su usuario"
+                  required
+                />
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label fw-semibold">Contraseña</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0"
+                  ><i class="bi bi-lock text-muted"></i
+                ></span>
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  class="form-control border-start-0"
+                  [(ngModel)]="password"
+                  placeholder="Ingrese su contraseña"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer bg-light border-0 pb-4 pe-4">
+            <button
+              type="button"
+              class="btn btn-light border btn-sm rounded-3"
+              (click)="cerrarLogin()"
+              [disabled]="cargando"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              class="btn text-white btn-sm rounded-3 px-3"
+              style="background-color: #5b21b6"
+              [disabled]="cargando"
+            >
+              @if (cargando) {
+                <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                Conectando...
+              } @else {
+                <i class="bi bi-box-arrow-in-right me-1"></i> Ingresar
+              }
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+}

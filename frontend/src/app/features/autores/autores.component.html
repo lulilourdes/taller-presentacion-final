@@ -1,0 +1,378 @@
+<div class="container-fluid mt-3">
+  <div class="card shadow-sm mb-3">
+    <div
+      class="card-header bg-primary text-white d-flex justify-content-between align-items-center"
+    >
+      <h5 class="mb-0"><i class="bi bi-people me-2"></i>Gestión de Autores</h5>
+      <button class="btn btn-success btn-sm" (click)="abrirModalNuevo()">
+        <i class="bi bi-plus-circle me-1"></i> Nuevo Autor
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-7">
+          <label class="form-label">Buscar:</label>
+          <input
+            class="form-control"
+            placeholder="Buscar por nombre o apellidos..."
+            [(ngModel)]="filtroTexto"
+            (keyup.enter)="onEnterFiltro()"
+          />
+        </div>
+        <div class="col-md-5">
+          <label class="form-label d-block">Filtro</label>
+          <div class="btn-group w-100" role="group">
+            <input
+              class="btn-check"
+              type="radio"
+              name="filtroEstadoAutores"
+              id="todosAutores"
+              value="TODOS"
+              [(ngModel)]="filtroEstado"
+              (change)="aplicarFiltros()"
+            /><label class="btn btn-outline-secondary" for="todosAutores">Todos</label>
+            <input
+              class="btn-check"
+              type="radio"
+              name="filtroEstadoAutores"
+              id="activosAutores"
+              value="ACTIVOS"
+              [(ngModel)]="filtroEstado"
+              (change)="aplicarFiltros()"
+            /><label class="btn btn-outline-success" for="activosAutores">Activos</label>
+            <input
+              class="btn-check"
+              type="radio"
+              name="filtroEstadoAutores"
+              id="bajasAutores"
+              value="BAJAS"
+              [(ngModel)]="filtroEstado"
+              (change)="aplicarFiltros()"
+            /><label class="btn btn-outline-danger" for="bajasAutores">Bajas</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="mensajeExito" class="alert alert-success alert-dismissible" role="alert">
+    {{ mensajeExito
+    }}<button
+      type="button"
+      class="btn-close"
+      (click)="mensajeExito = ''"
+      aria-label="Cerrar"
+    ></button>
+  </div>
+  <div *ngIf="errorMsj" class="alert alert-danger">⚠️ {{ errorMsj }}</div>
+  <div *ngIf="cargando" class="text-center my-4">
+    <div class="spinner-border text-primary"></div>
+    <p class="mt-2 text-muted">Cargando datos del servidor...</p>
+  </div>
+
+  <div *ngIf="!cargando" class="card shadow-sm">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-dark">
+            <tr>
+              <th>Código</th>
+              <th>Nombre</th>
+              <th>Apellido Paterno</th>
+              <th>Apellido Materno</th>
+              <th class="text-center">Género</th>
+              <th class="text-center">Estado</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let a of registrosPaginados">
+              <td>{{ a.coda }}</td>
+              <td>{{ a.nombre }}</td>
+              <td>{{ a.ap || '-' }}</td>
+              <td>{{ a.am || '-' }}</td>
+              <td class="text-center">{{ a.genero || '-' }}</td>
+              <td class="text-center">
+                <span class="badge" [ngClass]="a.estado === 1 ? 'bg-success' : 'bg-danger'">
+                  {{ a.estado === 1 ? '👍 ' : '👎 ' }}
+                </span>
+              </td>
+              <td class="text-center">
+                <div class="btn-group btn-group-sm">
+
+                  <button
+                    type="button"
+                    class="btn btn-outline-info"
+                    title="Ver / Imprimir Autor"
+                    (click)="verDetalle(a)"
+                  >
+                    <i class="bi bi-printer">📄</i>
+                  </button>
+
+                  <button
+                    class="btn btn-outline-warning"
+                    title="Modificar"
+                    (click)="abrirModalEditar(a)"
+                  >
+                    ✏️
+                  </button>
+                  <button
+                    *ngIf="a.estado === 1"
+                    class="btn btn-outline-danger"
+                    title="Dar de baja"
+                    (click)="confirmarCambioEstado(a, 'baja')"
+                  >
+                    🗑️
+                  </button>
+                  <button
+                    *ngIf="a.estado === 0"
+                    class="btn btn-outline-success"
+                    title="Habilitar"
+                    (click)="confirmarCambioEstado(a, 'habilitar')"
+                  >
+                    🔄
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr *ngIf="registrosPaginados.length === 0">
+              <td colspan="7" class="text-center py-4 text-muted">
+                No se encontraron registros que coincidan con los filtros.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card-footer d-flex justify-content-between align-items-center">
+      <small class="text-muted"
+        >Página {{ paginaActual }} de {{ totalPaginas }} · {{ filtrados.length }} registros</small
+      >
+      <ul class="pagination pagination-sm mb-0" *ngIf="totalPaginas > 1">
+        <li class="page-item" [class.disabled]="paginaActual === 1">
+          <button
+            class="page-link"
+            [disabled]="paginaActual === 1"
+            (click)="cambiarPagina(paginaActual - 1)"
+          >
+            Anterior
+          </button>
+        </li>
+        <li class="page-item" *ngFor="let pag of paginas" [class.active]="pag === paginaActual">
+          <button class="page-link" (click)="cambiarPagina(pag)">{{ pag }}</button>
+        </li>
+        <li class="page-item" [class.disabled]="paginaActual === totalPaginas">
+          <button
+            class="page-link"
+            [disabled]="paginaActual === totalPaginas"
+            (click)="cambiarPagina(paginaActual + 1)"
+          >
+            Siguiente
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div
+  class="modal d-block bg-dark bg-opacity-50 fade show"
+  *ngIf="mostrarModalNuevo"
+  tabindex="-1"
+  role="dialog"
+  aria-modal="true"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">
+          {{ esModoEdicion ? 'Modificar Autor' : 'Adicionar Autor' }}
+        </h5>
+        <button
+          class="btn-close btn-close-white"
+          type="button"
+          (click)="cerrarModalNuevo()"
+        ></button>
+      </div>
+      <form (ngSubmit)="guardarRegistro()">
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Nombre(s)</label
+              ><input
+                class="form-control"
+                [(ngModel)]="formulario.nombre"
+                name="nombre"
+                maxlength="60"
+                required
+              />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Apellido Paterno</label
+              ><input class="form-control" [(ngModel)]="formulario.ap" name="ap" maxlength="40" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Apellido Materno</label
+              ><input class="form-control" [(ngModel)]="formulario.am" name="am" maxlength="40" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Género</label
+              ><select class="form-select" [(ngModel)]="formulario.genero" name="genero">
+                <option [ngValue]="null">Sin especificar</option>
+                <option value="M">Masculino</option>
+                <option value="F">Femenino</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="cerrarModalNuevo()">
+            Cancelar</button
+          ><button type="submit" class="btn btn-primary" [disabled]="procesando" (click)="ejecutarConfirmacion()" >
+            {{ esModoEdicion ? '💾 Actualizar' : '💾 Guardar' }}
+
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div
+  class="modal d-block bg-dark bg-opacity-50 fade show"
+  *ngIf="mostrarModalConfirmacion"
+  tabindex="-1"
+  role="dialog"
+  aria-modal="true"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg">
+      <div
+        class="modal-header"
+        [ngClass]="accionPendiente === 'baja' ? 'bg-danger text-white' : 'bg-primary text-white'"
+      >
+        <h5 class="modal-title">Confirmación de operación</h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          (click)="cerrarModalConfirmacion()"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-0" *ngIf="accionPendiente === 'guardar'">
+          ¿Está seguro de {{ esModoEdicion ? 'modificar' : 'registrar' }} este autor?
+        </p>
+        <p class="mb-0" *ngIf="accionPendiente === 'baja'">
+          ¿Está seguro de dar de baja a <strong>{{ seleccionado?.nombre }}</strong
+          >?
+        </p>
+        <p class="mb-0" *ngIf="accionPendiente === 'habilitar'">
+          ¿Desea habilitar a <strong>{{ seleccionado?.nombre }}</strong
+          >?
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="cerrarModalConfirmacion()"
+          [disabled]="procesando"
+        >
+          Cancelar
+        </button>
+        <button
+          type="button"
+          class="btn"
+          [ngClass]="accionPendiente === 'baja' ? 'btn-danger' : 'btn-success'"
+
+          [disabled]="procesando"
+        >
+          {{ procesando ? 'Procesando...' : 'Confirmar' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div
+  class="modal d-block bg-dark bg-opacity-50 fade show"
+  *ngIf="mostrarModalDetalle"
+  tabindex="-1"
+  role="dialog"
+  aria-modal="true"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg">
+      <div class="modal-header bg-info text-white">
+        <h5 class="modal-title">
+          <i class="bi bi-person-lines-fill me-2"></i>
+          Detalle de Autor
+        </h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          (click)="cerrarModalDetalle()"
+        ></button>
+      </div>
+
+      <div class="modal-body" *ngIf="autorDetalleSeleccionado">
+        <table class="table table-bordered">
+          <tbody>
+            <tr>
+              <th>Código</th>
+              <td>{{ autorDetalleSeleccionado.coda }}</td>
+            </tr>
+            <tr>
+              <th>Nombre</th>
+              <td>{{ autorDetalleSeleccionado.nombre }}</td>
+            </tr>
+            <tr>
+              <th>Apellido Paterno</th>
+              <td>{{ autorDetalleSeleccionado.ap || '-' }}</td>
+            </tr>
+            <tr>
+              <th>Apellido Materno</th>
+              <td>{{ autorDetalleSeleccionado.am || '-' }}</td>
+            </tr>
+            <tr>
+              <th>Género</th>
+              <td>
+                {{
+                  autorDetalleSeleccionado.genero === 'M'
+                    ? 'Masculino'
+                    : autorDetalleSeleccionado.genero === 'F'
+                      ? 'Femenino'
+                      : 'Sin especificar'
+                }}
+              </td>
+            </tr>
+            <tr>
+              <th>Estado</th>
+              <td>
+                <span
+                  class="badge"
+                  [ngClass]="autorDetalleSeleccionado.estado === 1 ? 'bg-success' : 'bg-danger'"
+                >
+                  {{ autorDetalleSeleccionado.estado === 1 ? 'Activo' : 'Baja' }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="cerrarModalDetalle()">
+          Cerrar
+        </button>
+
+        <button type="button" class="btn btn-primary" (click)="imprimirAutor()">
+          <i class="bi bi-printer me-2"></i>
+          Imprimir
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

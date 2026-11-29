@@ -1,0 +1,25 @@
+<div class="toast-stack" aria-live="polite" aria-atomic="true">
+  @for (n of notificaciones.items(); track n.id) {
+    <div
+      class="toast show border-0 shadow-lg mb-2 text-white toast-notificacion"
+      [class.toast-success]="n.tipo === 'success'"
+      [class.toast-danger]="n.tipo === 'danger'"
+      [class.toast-warning]="n.tipo === 'warning'"
+      [class.toast-info]="n.tipo === 'info'"
+      role="alert"
+    >
+      <div class="d-flex align-items-center">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <span class="toast-icono">{{ icono(n.tipo) }}</span>
+          <span>{{ n.mensaje }}</span>
+        </div>
+        <button
+          type="button"
+          class="btn-close btn-close-white me-2"
+          aria-label="Cerrar"
+          (click)="notificaciones.cerrar(n.id)"
+        ></button>
+      </div>
+    </div>
+  }
+</div>

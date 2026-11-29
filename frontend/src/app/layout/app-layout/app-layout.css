@@ -1,0 +1,323 @@
+.dashboard-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.dashboard-body {
+  flex: 1;
+/* ==========================================
+   DASHBOARD - SISTEMA BIBLIOTECARIO
+   MORADO + VIOLETA + LETRAS BLANCAS
+   SIN MODIFICAR EL HTML
+   ========================================== */
+
+/* CONTENEDOR PRINCIPAL */
+:host {
+  display: block;
+  min-height: 100vh;
+  color: #ffffff;
+}
+
+/* FONDO GENERAL */
+:host > .min-vh-100 {
+  min-height: 100vh !important;
+
+  background: linear-gradient(
+    135deg,
+    #684786 0%,
+    #805da0 50%,
+    #9e7cba 100%
+  ) !important;
+
+  color: #ffffff;
+}
+
+/* BARRA SUPERIOR */
+:host > .min-vh-100 > app-top-bar {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+
+  background: linear-gradient(
+    110deg,
+    #351650,
+    #63358b,
+    #9363b7
+  );
+
+  border-bottom: 1px solid rgba(255,255,255,0.35);
+
+  box-shadow:
+    0 4px 16px rgba(40,15,65,0.22);
+}
+
+/* DISTRIBUCIÓN GENERAL */
+:host > .min-vh-100 > .d-flex.flex-grow-1 {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  align-items: stretch;
+}
+
+/* ==========================================
+   SIDEBAR DE ESCRITORIO
+   ========================================== */
+
+/* Corresponde a:
+   div.d-none.d-lg-block.bg-dark
+*/
+.d-lg-block.bg-dark {
+  flex: 0 0 250px;
+  width: 250px;
+
+  background: linear-gradient(
+    180deg,
+    #3e2059 0%,
+    #59367a 48%,
+    #76539a 100%
+  ) !important;
+
+  border-right: 1px solid rgba(255,255,255,0.32);
+
+  box-shadow:
+    5px 0 18px rgba(43,18,69,0.18);
+}
+
+/* SIDEBAR COMO COMPONENTE */
+.d-lg-block.bg-dark app-sidebar {
+  display: block;
+  width: 100%;
+  min-height: 100%;
+}
+
+/* ==========================================
+   CONTENIDO CENTRAL
+   ========================================== */
+
+/* Corresponde a:
+   main.flex-grow-1.bg-light.p-3.p-md-4
+*/
+main.bg-light {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+
+  background: linear-gradient(
+    135deg,
+    #775395 0%,
+    #916ead 55%,
+    #aa89c4 100%
+  ) !important;
+
+  color: #ffffff !important;
+  overflow-x: hidden;
+}
+
+/* COMPATIBILIDAD CON LOS COMPONENTES */
+main.bg-light > *:not(router-outlet) {
+  max-width: 100%;
+}
+
+/* ==========================================
+   SIDEBAR EN CELULAR
+   ========================================== */
+
+/* PANEL MÓVIL:
+   Se identifica por h-100 y bg-dark
+*/
+.position-fixed.h-100.bg-dark.d-lg-none {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+
+  width: 250px;
+  max-width: 85vw;
+
+  background: linear-gradient(
+    180deg,
+    #3e2059 0%,
+    #59367a 50%,
+    #76539a 100%
+  ) !important;
+
+  box-shadow:
+    8px 0 28px rgba(34,12,56,0.35);
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  animation: aparecerSidebar 0.25s ease-out;
+}
+
+/* COMPONENTE DENTRO DEL SIDEBAR MÓVIL */
+.position-fixed.h-100.bg-dark.d-lg-none app-sidebar {
+  display: block;
+  width: 100%;
+}
+
+/* ==========================================
+   FONDO AL ABRIR EL SIDEBAR
+   ========================================== */
+
+/* Esta regla afecta solamente al overlay */
+.position-fixed.w-100.h-100.bg-dark.bg-opacity-50.d-lg-none {
+  background: rgba(37,14,56,0.55) !important;
+  backdrop-filter: blur(4px);
+}
+
+/* ==========================================
+   BOTÓN CERRAR MENÚ
+   ========================================== */
+
+.position-fixed .btn-outline-light {
+  background: rgba(255,255,255,0.10) !important;
+
+  color: #ffffff !important;
+
+  border: 1px solid #e9d5f8 !important;
+  border-radius: 10px;
+
+  min-width: 40px;
+  min-height: 40px;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.position-fixed .btn-outline-light:hover {
+  background: rgba(255,255,255,0.23) !important;
+  color: #ffffff !important;
+  transform: scale(1.04);
+}
+
+/* ==========================================
+   ANIMACIÓN DE ENTRADA DEL SIDEBAR
+   ========================================== */
+
+@keyframes aparecerSidebar {
+  from {
+    transform: translateX(-100%);
+    opacity: 0.6;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE: TABLET
+   ========================================== */
+
+@media (max-width: 991.98px) {
+
+  main.bg-light {
+    padding: 18px !important;
+  }
+
+}
+
+/* ==========================================
+   RESPONSIVE: CELULAR
+   ========================================== */
+
+@media (max-width: 575.98px) {
+
+  main.bg-light {
+    padding: 12px !important;
+  }
+
+  .position-fixed.h-100.bg-dark.d-lg-none {
+    width: 250px;
+  }
+
+}
+
+/* ==========================================
+   ACCESIBILIDAD
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .position-fixed.h-100.bg-dark.d-lg-none {
+    animation: none;
+  }
+
+  .position-fixed .btn-outline-light {
+    transition: none;
+  }
+
+}
+
+  display: flex;
+  min-height: 0;
+}
+
+.sidebar-desktop {
+  min-height: calc(100vh - 56px);
+}
+
+.dashboard-content {
+  flex: 1;
+  padding: 24px;
+  overflow-x: hidden;
+  background-color: #f5f6f8;
+}
+.sidebar-mobile {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  bottom: 0;
+  z-index: 1050;
+  animation: aparecer 0.2s ease;
+}
+.sidebar-overlay {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  background-color: rgba(0, 0, 0, 0.45);
+
+  z-index: 1040;
+}
+@keyframes aparecer {
+
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+
+}
+
+@media (max-width: 991.98px) {
+
+  .dashboard-content {
+    padding: 18px;
+  }
+
+}
+
+@media (max-width: 575.98px) {
+
+  .dashboard-content {
+    padding: 12px;
+  }
+
+}
+

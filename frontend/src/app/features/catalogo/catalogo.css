@@ -1,0 +1,264 @@
+
+/* CATÁLOGO DIGITAL - MORADO Y VIOLETA */
+
+:host {
+  display: block;
+  color: white;
+}
+
+.container-fluid {
+  padding: 20px;
+  border-radius: 16px;
+  min-height: 75vh;
+  background: linear-gradient(
+    135deg, #664284, #825da1, #9b76b8
+  ) !important;
+}
+
+/* BUSCADOR SUPERIOR */
+.catalogo-hero {
+  background: linear-gradient(
+    115deg, #371750, #69388d, #a074c5
+  ) !important;
+  border: 1px solid #d0b5e7 !important;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.catalogo-hero .card-body {
+  background: transparent !important;
+}
+
+.catalogo-hero h3 {
+  color: white !important;
+  font-weight: 700;
+}
+
+.catalogo-hero p.text-white-50 {
+  color: #f0dcff !important;
+}
+
+.catalogo-hero .badge.bg-light {
+  background: #d8b9ee !important;
+  color: #3b185b !important;
+  border-radius: 10px;
+}
+
+/* BUSQUEDA Y FILTROS */
+.catalogo-hero .form-control,
+.catalogo-hero .form-select {
+  background: #9472b1 !important;
+  color: white !important;
+  border: 1px solid #e1c8f5 !important;
+  border-radius: 9px;
+  min-height: 42px;
+}
+
+.catalogo-hero .form-control::placeholder {
+  color: #f2e6fc !important;
+  opacity: 1;
+}
+
+.catalogo-hero .form-select option {
+  color: white;
+  background: #664284;
+}
+
+.catalogo-hero .form-control:focus,
+.catalogo-hero .form-select:focus {
+  background: #845da5 !important;
+  color: white !important;
+  border-color: white !important;
+  box-shadow: 0 0 0 3px rgba(255,255,255,.2) !important;
+}
+
+/* BUSCAR */
+.catalogo-hero .btn-light {
+  color: white !important;
+  background: linear-gradient(
+    110deg, #542378, #9560bd
+  ) !important;
+  border: 1px solid #d8b9ee !important;
+  font-weight: 700;
+}
+
+.catalogo-hero .btn-light:hover {
+  background: #492063 !important;
+  color: white !important;
+}
+
+/* TARJETAS BIBLIOGRÁFICAS */
+.catalogo-card {
+  background: linear-gradient(
+    145deg, #725093, #8967a6
+  ) !important;
+  border: 1px solid #c7a6e0 !important;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 6px 17px rgba(50,20,75,.2) !important;
+  transition: transform .2s ease;
+}
+
+.catalogo-card:hover {
+  transform: translateY(-3px);
+}
+
+.catalogo-card .card-body {
+  background: transparent !important;
+  color: white !important;
+  padding: 19px;
+}
+
+.catalogo-card .card-title,
+.catalogo-card .card-text,
+.catalogo-card .text-muted {
+  color: white !important;
+}
+
+.resumen-catalogo {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: #f2e5fc !important;
+}
+
+/* INSIGNIAS */
+.catalogo-card .badge.bg-primary {
+  background: #512473 !important;
+  border: 1px solid #d1b1eb;
+  color: white !important;
+}
+
+.catalogo-card .badge.bg-info {
+  background: #a77ec6 !important;
+  color: #301445 !important;
+}
+
+.catalogo-card .badge.bg-light {
+  background: #b998d4 !important;
+  color: #341650 !important;
+  border-color: #dbc5ec !important;
+}
+
+/* VER EJEMPLAR */
+.catalogo-card .btn-primary {
+  background: linear-gradient(
+    110deg, #472064, #78449f
+  ) !important;
+  color: white !important;
+  border: 1px solid #d9bdee !important;
+  font-weight: 700;
+}
+
+.catalogo-card .btn-primary:hover {
+  background: #35164e !important;
+}
+
+/* PAGINACION Y RESULTADOS */
+.container-fluid > div .text-muted {
+  color: #fff !important;
+}
+
+.page-link {
+  background: #765096 !important;
+  border: 1px solid #c5a4df !important;
+  color: white !important;
+}
+
+.page-link:hover {
+  background: #9b70bc !important;
+  color: white !important;
+}
+
+.page-item.active .page-link {
+  background: #442063 !important;
+  color: white !important;
+}
+
+.page-item.disabled .page-link {
+  background: #71508c !important;
+  color: #ead8f8 !important;
+  opacity: .75;
+}
+
+/* VISOR DE EJEMPLARES */
+.modal-content {
+  background: #79569a !important;
+  color: white !important;
+  border: 1px solid #c5a4df !important;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.modal-header {
+  background: linear-gradient(
+    110deg, #371750, #69388d, #a074c5
+  ) !important;
+  color: white !important;
+}
+
+.modal-title {
+  color: white !important;
+  font-weight: 700;
+}
+
+.modal-body {
+  background: #79569a !important;
+  color: white !important;
+  padding: 20px;
+}
+
+.modal-body strong {
+  color: white !important;
+}
+
+.modal-footer {
+  background: #624083 !important;
+  border-top: 1px solid #c5a4df;
+}
+
+.modal-footer .btn-secondary,
+.modal-footer .btn-outline-dark {
+  background: #8056a3 !important;
+  color: white !important;
+  border: 1px solid #d8b9ee !important;
+}
+
+.modal-footer .btn:hover {
+  background: #4c2470 !important;
+  color: white !important;
+}
+
+/* PDF */
+.visor-pdf {
+  display: block;
+  width: 100%;
+  height: 65vh;
+  background: #f8f9fa;
+  border: 1px solid #d8b9ee;
+  border-radius: 9px;
+}
+
+/* MENSAJES */
+.alert-info {
+  background: #79569a !important;
+  color: white !important;
+  border: 1px solid #d1b1eb;
+}
+
+.alert-warning {
+  background: #8b5d84 !important;
+  color: white !important;
+  border: 1px solid #e2b9cc;
+}
+
+.spinner-border.text-primary {
+  color: #eedbff !important;
+}
+
+@media (max-width: 768px) {
+  .container-fluid { padding: 12px; }
+  .catalogo-card .card-body { padding: 15px; }
+  .visor-pdf { height: 55vh; }
+}

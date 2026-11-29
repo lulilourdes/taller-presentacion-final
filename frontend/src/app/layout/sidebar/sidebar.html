@@ -1,0 +1,54 @@
+<div class="bg-dark text-white min-vh-100 p-3">
+  <!-- Encabezado Fijo -->
+
+
+  <hr class="border-secondary">
+
+  <ul class="nav nav-pills flex-column gap-1">
+
+    <li class="nav-item">
+      <a
+        routerLink="/inicio"
+        routerLinkActive="active"
+        class="nav-link text-white d-flex align-items-center"
+      >
+        <i class="bi bi-house-door me-2"></i>
+        <span>Inicio</span>
+      </a>
+    </li>
+
+
+    @if (menus.length > 0) {
+      @for (menu of menus; track menu.codm || menu.nombre) {
+
+
+        <li class="nav-item mt-3">
+          <span class="text-uppercase text-secondary fw-bold px-2" style="font-size: 0.75rem; letter-spacing: 0.5px;">
+            {{ menu.nombre }}
+          </span>
+        </li>
+
+
+        @for (proc of menu.procesos; track proc.codp || proc.nombre) {
+          <li class="nav-item">
+            <a
+              [routerLink]="proc.enlace?.startsWith('/') ? proc.enlace : '/' + proc.enlace"
+              routerLinkActive="active"
+              class="nav-link text-white-50 ps-3 py-1 d-flex align-items-center"
+            >
+              <i class="bi bi-chevron-right me-2 small"></i>
+              <span>{{ proc.nombre }}</span>
+            </a>
+          </li>
+        }
+
+      }
+    } @else {
+
+      <li class="nav-item mt-4 text-center text-muted small p-2 rounded bg-secondary bg-opacity-10">
+        <i class="bi bi-shield-lock d-block fs-3 mb-1 text-warning"></i>
+        <span>Sin accesos para el rol seleccionado.</span>
+      </li>
+    }
+  </ul>
+</div>

@@ -1,0 +1,32 @@
+
+/* AJUSTES PARA ASIGNAR PROCESOS */
+
+.list-group-item small.text-muted {
+  color: #eddbff !important;
+  font-size: 0.78rem;
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+.list-group-item .flex-grow-1 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.card.border-success > .card-header {
+  background: linear-gradient(
+    110deg,
+    #34144d,
+    #60318a,
+    #8557b0
+  ) !important;
+}
+
+.card.border-secondary > .card-header {
+  background: linear-gradient(
+    110deg,
+    #512473,
+    #8149aa,
+    #a979cc
+  ) !important;
+}
